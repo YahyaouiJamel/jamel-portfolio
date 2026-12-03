@@ -1,0 +1,161 @@
+<section id="experiences" class="experiences">
+
+    <div class="container">
+
+        <span class="section-label">
+            02 — PARCOURS PROFESSIONNEL
+        </span>
+
+        <h2 class="section-title">
+            Expériences & Stages
+        </h2>
+
+        <p class="section-description">
+            Découvrez mon parcours professionnel et mes expériences pratiques.
+        </p>
+
+        <!-- EXPÉRIENCES PROFESSIONNELLES -->
+
+        <div id="experiences-professionnelles" class="category">
+
+            <h3 class="category-title">
+                💼 Expériences professionnelles
+            </h3>
+
+            <div class="timeline">
+
+                @for (experience of experiences; track experience.id) {
+
+                    <article class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="timeline-card">
+
+                            <span class="periode">
+                                {{ experience.periode }}
+                            </span>
+
+                            <h3>{{ experience.poste }}</h3>
+
+                            <h4>{{ experience.entreprise }}</h4>
+
+                            <p class="localisation">
+                                📍 {{ experience.localisation }}
+                            </p>
+
+                            <p class="description">
+                                {{ experience.description }}
+                            </p>
+
+                            <h5>Missions principales</h5>
+
+                            <ul class="missions">
+
+                                @for (mission of experience.missions; track mission) {
+
+                                    <li>{{ mission }}</li>
+
+                                }
+
+                            </ul>
+
+                            <div class="technologies">
+
+                                @for (tech of experience.technologies; track tech) {
+
+                                    <span>{{ tech }}</span>
+
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                }
+
+            </div>
+
+        </div>
+
+        <!-- STAGES -->
+
+        <div id="stages" class="category">
+
+            <h3 class="category-title">
+                🎓 Stages
+            </h3>
+
+            <div class="timeline">
+
+                @for (stage of stages; track stage.id) {
+
+                    <article class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="timeline-card">
+
+                            <span class="periode">
+                                {{ stage.periode }}
+                            </span>
+
+                            <h3>{{ stage.poste }}</h3>
+
+                            <h4>{{ stage.entreprise }}</h4>
+
+                            <p class="localisation">
+                                📍 {{ stage.localisation }}
+                            </p>
+
+                            <p class="description">
+                                {{ stage.description }}
+                            </p>
+
+                            <h5>Missions principales</h5>
+
+                            <ul class="missions">
+
+                                @for (mission of stage.missions; track mission) {
+
+                                    <li>{{ mission }}</li>
+
+                                }
+
+                            </ul>
+
+                            <div class="technologies">
+
+                                @for (tech of stage.technologies; track tech) {
+
+                                    <span>{{ tech }}</span>
+
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                }
+
+            </div>
+
+        </div>
+
+    
+        <app-document-list
+            category="experiences"
+            title="Attestations de travail">
+        </app-document-list>
+
+        <app-document-list
+            category="stages"
+            title="Attestations de stage">
+        </app-document-list>
+    </div>
+
+</section>

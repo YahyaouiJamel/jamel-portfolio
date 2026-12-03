@@ -1,0 +1,108 @@
+# ==========================================
+# Git
+# ==========================================
+
+.git
+**/.git
+.gitignore
+**/.gitignore
+
+# ==========================================
+# Dependencies
+# ==========================================
+
+node_modules
+**/node_modules
+
+# ==========================================
+# Build and cache
+# ==========================================
+
+dist
+**/dist
+.angular
+**/.angular
+coverage
+**/coverage
+.cache
+**/.cache
+
+# ==========================================
+# Environment variables and secrets
+# ==========================================
+
+.env
+.env.*
+**/.env
+**/.env.*
+**/.npmrc
+
+# ==========================================
+# Private documents and sessions
+# ==========================================
+
+backend/private
+**/private
+**/sessions
+**/*.pdf
+
+# ==========================================
+# TLS certificates and private keys
+# ==========================================
+
+backend/certs
+**/certs
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.crt
+**/*.cer
+
+# ==========================================
+# Logs
+# ==========================================
+
+**/*.log
+**/logs
+**/npm-debug.log*
+
+# ==========================================
+# IDE and operating system files
+# ==========================================
+
+.vscode
+**/.vscode
+.idea
+**/.idea
+**/.DS_Store
+**/Thumbs.db
+
+# ==========================================
+# Tests
+# ==========================================
+
+**/*.spec.ts
+**/*.test.js
+**/*.test.ts
+
+# ==========================================
+# Local infrastructure
+# ==========================================
+
+backend/proxy
+backend/scripts
+backend/compose.yaml
+backend/compose.production.yaml
+proxy.conf.json
+
+# ==========================================
+# Documentation
+# ==========================================
+
+README.md
+**/README.md
+# Isolated production test environment
+backend/private-test
+**/private-test
+backend/compose.local.yaml

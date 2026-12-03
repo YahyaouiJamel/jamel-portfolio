@@ -1,0 +1,24 @@
+{
+	admin off
+	auto_https disable_redirects
+}
+
+https://localhost {
+	# Certificat HTTPS local
+	tls internal
+
+	# Compression HTTP
+	encode zstd gzip
+
+	# Reverse proxy securise
+	reverse_proxy backend:3000 {
+		# Supprimer l'en-tete Forwarded entrant
+		header_up -Forwarded
+	}
+
+	# Masquer les technologies du serveur
+	header {
+		-Server
+		-X-Powered-By
+	}
+}

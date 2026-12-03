@@ -1,0 +1,145 @@
+<section id="projets" class="projets">
+
+    <div class="container">
+
+        <span class="section-label">
+            07 — RÉALISATIONS
+        </span>
+
+        <h2 class="section-title">
+            Mes projets informatiques
+        </h2>
+
+        <p class="section-description">
+            Découvrez mes réalisations professionnelles,
+            académiques et personnelles dans le domaine
+            du développement informatique.
+        </p>
+
+        <!-- Filtres -->
+
+        <div class="filtres">
+
+            @for (filtre of filtres; track filtre) {
+
+                <button
+                    class="filtre-btn"
+                    [class.active]="filtreActif === filtre"
+                    [attr.aria-pressed]="filtreActif === filtre"
+                    (click)="changerFiltre(filtre)">
+
+                    {{ filtre }}
+
+                </button>
+
+            }
+
+        </div>
+
+        <!-- Compteur -->
+
+        <p class="projets-count">
+
+            {{ projetsFiltres.length }} projet(s)
+
+        </p>
+
+        <!-- Galerie -->
+
+        <div class="projets-grid">
+
+            @for (projet of projetsFiltres; track projet.id) {
+
+                <article class="projet-card">
+
+                    <div class="projet-visual">
+
+                        <span class="projet-categorie">
+                            {{ projet.categorie }}
+                        </span>
+
+                        <span class="projet-icon">
+                            {{ projet.icon }}
+                        </span>
+
+                        <span class="projet-periode">
+                            {{ projet.periode }}
+                        </span>
+
+                    </div>
+
+                    <div class="projet-content">
+
+                        <div
+                            class="projet-statut"
+                            [class.en-cours]="projet.statut === 'En cours'">
+
+                            <span class="status-dot"></span>
+
+                            {{ projet.statut }}
+
+                        </div>
+
+                        <h3>{{ projet.titre }}</h3>
+
+                        <p class="description">
+                            {{ projet.description }}
+                        </p>
+
+                        <div class="technologies">
+
+                            @for (tech of projet.technologies; track tech) {
+
+                                <span>{{ tech }}</span>
+
+                            }
+
+                        </div>
+
+                        @if (projet.github || projet.demo) {
+
+                            <div class="projet-actions">
+
+                                @if (projet.github) {
+
+                                    <a
+                                        [href]="projet.github"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn-outline">
+
+                                        Code source
+
+                                    </a>
+
+                                }
+
+                                @if (projet.demo) {
+
+                                    <a
+                                        [href]="projet.demo"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn-primary">
+
+                                        Voir le projet
+
+                                    </a>
+
+                                }
+
+                            </div>
+
+                        }
+
+                    </div>
+
+                </article>
+
+            }
+
+        </div>
+
+    </div>
+
+</section>

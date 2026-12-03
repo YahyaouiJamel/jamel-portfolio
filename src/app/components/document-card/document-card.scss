@@ -1,0 +1,130 @@
+:host {
+  display: block;
+}
+
+.document-card {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 22px;
+  background: #101b2d;
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  border-radius: 16px;
+  transition: border-color 0.25s, transform 0.25s;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: #38bdf8;
+  }
+}
+
+.document-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 68px;
+  flex-shrink: 0;
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.document-info {
+  flex: 1;
+  min-width: 180px;
+
+  h3 {
+    color: #f1f5f9;
+    font-size: 17px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 0;
+  }
+}
+
+.document-label {
+  color: #38bdf8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.document-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  a {
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+}
+
+.btn-view {
+  background: #38bdf8;
+  color: #0f172a;
+
+  &:hover {
+    background: #7dd3fc;
+  }
+}
+
+.btn-download {
+  border: 1px solid #334155;
+  color: #e2e8f0;
+
+  &:hover {
+    background: #1e293b;
+  }
+}
+
+@media (max-width: 600px) {
+  .document-card {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .document-actions {
+    width: 100%;
+
+    a {
+      flex: 1;
+      text-align: center;
+    }
+  }
+}
+.document-actions button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.document-actions button:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .document-actions button {
+    flex: 1;
+    text-align: center;
+  }
+}

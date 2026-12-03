@@ -1,0 +1,222 @@
+.formations {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+}
+
+/* Catégories */
+
+.category {
+    margin-top: 60px;
+    scroll-margin-top: 110px;
+}
+
+.category-title {
+    font-size: 26px;
+    margin-bottom: 30px;
+}
+
+/* Grilles */
+
+.diplomes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.formations-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+/* Cartes */
+
+.diplome-card,
+.formation-card {
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.diplome-card:hover,
+.formation-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.08);
+}
+
+/* En-tête */
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 10px;
+}
+
+.diplome-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    font-size: 30px;
+    background: rgba(56, 189, 248, 0.1);
+    border-radius: 12px;
+}
+
+.niveau {
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Périodes */
+
+.periode {
+    align-self: flex-start;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--primary);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* Informations */
+
+.diplome-card h3,
+.formation-card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.specialite {
+    color: var(--primary);
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.etablissement {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.localisation {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Mention */
+
+.mention {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 8px 14px;
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    border-radius: 6px;
+    color: #4ade80;
+    font-size: 13px;
+}
+
+/* Formations professionnelles */
+
+.formation-card h4 {
+    color: var(--primary);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.projet {
+    padding: 18px;
+    background: rgba(56, 189, 248, 0.05);
+    border-left: 3px solid var(--primary);
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.projet h5 {
+    color: var(--primary);
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.projet p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.missions {
+    padding-left: 20px;
+    color: var(--text-secondary);
+    margin-bottom: 25px;
+}
+
+.missions li {
+    margin-bottom: 10px;
+}
+
+.missions li::marker {
+    color: var(--primary);
+}
+
+/* Technologies */
+
+.technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.technologies span {
+    padding: 6px 12px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 6px;
+    color: var(--primary);
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+
+    .diplomes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .diplomes-grid,
+    .formations-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-title {
+        font-size: 21px;
+    }
+
+    .diplome-card,
+    .formation-card {
+        padding: 25px;
+    }
+}

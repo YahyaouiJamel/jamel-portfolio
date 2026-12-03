@@ -1,0 +1,106 @@
+.profile {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+}
+
+/* Présentation */
+
+.profile-description {
+    max-width: 950px;
+    margin-bottom: 50px;
+}
+
+.profile-description p {
+    color: var(--text-secondary);
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* Domaines */
+
+.domaines-title {
+    font-size: 25px;
+    margin-bottom: 30px;
+}
+
+.domaines-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+/* Cartes */
+
+.domaine-card {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    transition: var(--transition);
+}
+
+.domaine-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.08);
+}
+
+.domaine-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+    background: rgba(56, 189, 248, 0.1);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.domaine-card h3 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.domaine-card p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Badges technologiques */
+
+.technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.technologies span {
+    padding: 6px 12px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 6px;
+    color: var(--primary);
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .domaines-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .domaine-card {
+        padding: 25px;
+    }
+
+    .profile-description p {
+        font-size: 15px;
+    }
+}

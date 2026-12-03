@@ -1,0 +1,131 @@
+<section id="certifications" class="certifications">
+
+    <div class="container">
+
+        <span class="section-label">
+            04 — CERTIFICATIONS
+        </span>
+
+        <h2 class="section-title">
+            Certifications professionnelles
+        </h2>
+
+        <p class="section-description">
+            Mes certifications et attestations de formation
+            dans les domaines du développement web,
+            de l'informatique et des technologies numériques.
+        </p>
+
+        <!-- Compteur -->
+
+        <div class="certifications-summary">
+
+            <div class="summary-icon">🏆</div>
+
+            <div>
+
+                <strong>{{ totalCertifications }}</strong>
+
+                <p>Certifications et attestations</p>
+
+            </div>
+
+        </div>
+
+        <!-- Catégories -->
+
+        @for (categorie of categories; track categorie.id) {
+
+            <div
+                class="certification-category"
+                [id]="categorie.id">
+
+                <div class="category-header">
+
+                    <div
+                        class="organisme-logo"
+                        [style.color]="categorie.couleur">
+
+                        {{ categorie.logo }}
+
+                    </div>
+
+                    <div>
+
+                        <h3>{{ categorie.organisme }}</h3>
+
+                        <p>
+                            {{ categorie.certificats.length }}
+                            certification(s)
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="certifications-grid">
+
+                    @for (certificat of categorie.certificats;
+                          track certificat.id) {
+
+                        <article class="certification-card">
+
+                            <div class="card-top">
+
+                                <span class="certificate-icon">
+                                    📜
+                                </span>
+
+                                <span class="certificate-badge">
+                                    Certificat / Attestation
+                                </span>
+
+                            </div>
+
+                            <h4>{{ certificat.titre }}</h4>
+
+                            <div class="certificate-info">
+
+                                @if (certificat.date) {
+
+                                    <p>📅 {{ certificat.date }}</p>
+
+                                }
+
+                                @if (certificat.duree) {
+
+                                    <p>⏱ {{ certificat.duree }}</p>
+
+                                }
+
+                            </div>
+
+                            <div class="technologies">
+
+                                @for (competence of certificat.competences;
+                                      track competence) {
+
+                                    <span>{{ competence }}</span>
+
+                                }
+
+                            </div>
+
+                        </article>
+
+                    }
+
+                </div>
+
+            </div>
+
+        }
+
+    
+        <app-document-list
+            category="certifications"
+            title="Certificats et attestations">
+        </app-document-list>
+    </div>
+
+</section>

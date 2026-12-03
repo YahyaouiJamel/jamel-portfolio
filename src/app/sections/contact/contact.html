@@ -1,0 +1,245 @@
+<section id="contact" class="contact-section">
+
+    <div class="container">
+
+        <span class="section-label">
+            09 — CONTACT
+        </span>
+
+        <h2 class="section-title">
+            Contactez-moi
+        </h2>
+
+        <p class="section-description">
+            Vous souhaitez échanger au sujet d'une opportunité
+            professionnelle, d'un projet ou d'une collaboration ?
+            N'hésitez pas à me contacter.
+        </p>
+
+        <div class="contact-grid">
+
+            <!-- Coordonnées -->
+
+            <div class="contact-info">
+
+                <h3>Restons en contact</h3>
+
+                <div class="disponibilite">
+
+                    <span class="status-dot"></span>
+
+                    Disponible pour un emploi
+
+                </div>
+
+                <div class="info-card">
+
+                    <span class="info-icon">✉️</span>
+
+                    <div>
+
+                        <h4>Adresse e-mail</h4>
+
+                        <a [href]="'mailto:' + email">
+                            {{ email }}
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="info-card">
+
+                    <span class="info-icon">📍</span>
+
+                    <div>
+
+                        <h4>Localisation</h4>
+
+                        <p>{{ localisation }}</p>
+
+                    </div>
+
+                </div>
+
+                <div class="info-card">
+
+                    <span class="info-icon">💼</span>
+
+                    <div>
+
+                        <h4>Opportunités professionnelles</h4>
+
+                        <p>Développement Web & Informatique</p>
+
+                    </div>
+
+                </div>
+
+                <!-- Réseaux professionnels -->
+
+                <div class="social-links">
+
+                    @if (linkedin) {
+
+                        <a
+                            [href]="linkedin"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn-outline">
+
+                            LinkedIn
+
+                        </a>
+
+                    }
+
+                    @if (github) {
+
+                        <a
+                            [href]="github"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn-outline">
+
+                            GitHub
+
+                        </a>
+
+                    }
+
+                </div>
+
+            </div>
+
+            <!-- Formulaire -->
+
+            <div class="contact-form">
+
+                <h3>Envoyer un message</h3>
+
+                <form
+                    #contactForm="ngForm"
+                    (ngSubmit)="contactForm.valid && preparerMessage()">
+
+                    <div class="form-group">
+
+                        <label for="nom">
+                            Nom complet *
+                        </label>
+
+                        <input
+                            id="nom"
+                            type="text"
+                            name="nom"
+                            placeholder="Votre nom"
+                            [(ngModel)]="contact.nom"
+                            required
+                            minlength="2"
+                            #nom="ngModel">
+
+                        @if (nom.invalid && nom.touched) {
+
+                            <small class="error">
+                                Veuillez saisir votre nom.
+                            </small>
+
+                        }
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Adresse e-mail *
+                        </label>
+
+                        <input
+                            id="email"
+                            type="email"
+                            name="email"
+                            placeholder="Votre adresse e-mail"
+                            [(ngModel)]="contact.email"
+                            required
+                            email
+                            #emailInput="ngModel">
+
+                        @if (emailInput.invalid && emailInput.touched) {
+
+                            <small class="error">
+                                Veuillez saisir une adresse e-mail valide.
+                            </small>
+
+                        }
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="sujet">
+                            Sujet *
+                        </label>
+
+                        <input
+                            id="sujet"
+                            type="text"
+                            name="sujet"
+                            placeholder="Sujet de votre message"
+                            [(ngModel)]="contact.sujet"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="message">
+                            Message *
+                        </label>
+
+                     <textarea
+    id="message"
+    name="message"
+    rows="6"
+    placeholder="Écrivez votre message..."
+    [(ngModel)]="contact.message"
+    required
+    minlength="10"
+    #message="ngModel"></textarea>
+                        @if (message.invalid && message.touched) {
+
+                            <small class="error">
+                                Le message doit contenir au moins 10 caractères.
+                            </small>
+
+                        }
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn-primary submit-btn"
+                        [disabled]="contactForm.invalid">
+
+                        Préparer le message →
+
+                    </button>
+
+                    @if (notification) {
+
+                        <div class="notification" role="status">
+
+                            {{ notification }}
+
+                        </div>
+
+                    }
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

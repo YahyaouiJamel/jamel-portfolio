@@ -1,0 +1,162 @@
+.experiences {
+    background: var(--bg-primary);
+}
+
+/* Catégories */
+
+.category {
+    margin-top: 60px;
+    scroll-margin-top: 110px;
+}
+
+.category-title {
+    font-size: 26px;
+    margin-bottom: 35px;
+}
+
+/* Timeline */
+
+.timeline {
+    position: relative;
+    border-left: 2px solid var(--border-color);
+    margin-left: 10px;
+    padding-left: 35px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-dot {
+    position: absolute;
+    top: 30px;
+    left: -44px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid var(--bg-primary);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+
+/* Cartes */
+
+.timeline-card {
+    padding: 30px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.timeline-card:hover {
+    border-color: var(--primary);
+    transform: translateX(5px);
+    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.06);
+}
+
+/* Période */
+
+.periode {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+/* Poste et entreprise */
+
+.timeline-card h3 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.timeline-card h4 {
+    color: var(--primary);
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.localisation {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.description {
+    margin: 20px 0;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+/* Missions */
+
+.timeline-card h5 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.missions {
+    padding-left: 20px;
+    color: var(--text-secondary);
+}
+
+.missions li {
+    margin-bottom: 8px;
+    line-height: 1.7;
+}
+
+.missions li::marker {
+    color: var(--primary);
+}
+
+/* Technologies */
+
+.technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.technologies span {
+    padding: 6px 12px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 6px;
+    color: var(--primary);
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .category-title {
+        font-size: 21px;
+    }
+
+    .timeline {
+        padding-left: 20px;
+    }
+
+    .timeline-dot {
+        left: -29px;
+    }
+
+    .timeline-card {
+        padding: 20px;
+    }
+
+    .timeline-card h3 {
+        font-size: 19px;
+    }
+
+    .timeline-card:hover {
+        transform: none;
+    }
+}

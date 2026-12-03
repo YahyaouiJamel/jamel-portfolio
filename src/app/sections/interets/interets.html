@@ -1,0 +1,50 @@
+<section id="interets" class="interets">
+
+    <div class="container">
+
+        <span class="section-label">
+            08 — PASSIONS
+        </span>
+
+        <h2 class="section-title">
+            Centres d'intérêt
+        </h2>
+
+        <p class="section-description">
+            Mes passions et activités en dehors
+            de mon parcours professionnel.
+        </p>
+
+        <div class="interets-grid">
+
+            @for (interet of interets; track interet.id) {
+
+                <article class="interet-card">
+
+                    <div class="interet-icon">
+                        {{ interet.icon }}
+                    </div>
+
+                    <h3>{{ interet.titre }}</h3>
+
+                    <p>{{ interet.description }}</p>
+
+                    <div class="tags">
+
+                        @for (tag of interet.tags; track tag) {
+
+                            <span>{{ tag }}</span>
+
+                        }
+
+                    </div>
+
+                </article>
+
+            }
+
+        </div>
+
+    </div>
+
+</section>

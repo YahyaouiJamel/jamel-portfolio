@@ -1,0 +1,78 @@
+<section id="langues" class="langues">
+
+    <div class="container">
+
+        <span class="section-label">
+            06 — COMMUNICATION
+        </span>
+
+        <h2 class="section-title">
+            Langues
+        </h2>
+
+        <p class="section-description">
+            Mes compétences linguistiques et mon apprentissage continu.
+        </p>
+
+        <div class="langues-grid">
+
+            @for (langue of langues; track langue.id) {
+
+                <article class="langue-card">
+
+                    <div class="langue-header">
+
+                        <div class="drapeau">
+                            {{ langue.drapeau }}
+                        </div>
+
+                        <span
+                            class="niveau"
+                            [class.native]="langue.statut === 'native'"
+                            [class.learning]="langue.statut === 'learning'"
+                            [class.basic]="langue.statut === 'basic'">
+
+                            {{ langue.niveau }}
+
+                        </span>
+
+                    </div>
+
+                    <h3>{{ langue.nom }}</h3>
+
+                    <span class="nom-original">
+                        {{ langue.nomOriginal }}
+                    </span>
+
+                    <p class="description">
+                        {{ langue.description }}
+                    </p>
+
+                </article>
+
+            }
+
+        </div>
+
+        <div class="language-note">
+
+            <span class="note-icon">🌍</span>
+
+            <div>
+
+                <h3>Communication & Adaptabilité</h3>
+
+                <p>
+                    Motivé par l’apprentissage continu,
+                    je développe mes compétences linguistiques
+                    afin de faciliter mon intégration dans
+                    un environnement professionnel international.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

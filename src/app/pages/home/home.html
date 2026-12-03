@@ -1,0 +1,116 @@
+<app-navbar></app-navbar>
+<section id="accueil" class="hero">
+
+    <div class="container hero-container">
+
+        <div class="hero-content">
+
+            <div class="status">
+                <span class="status-dot"></span>
+                {{ disponibilite }}
+            </div>
+
+            <span class="hero-label">
+                PORTFOLIO PROFESSIONNEL
+            </span>
+
+            <h1>{{ nom }}</h1>
+
+            <h2>{{ profession }}</h2>
+
+            <div class="hero-information">
+
+                <p>{{ diplome }}</p>
+
+                <p>Spécialité : {{ specialite }}</p>
+
+                <p>📍 {{ localisation }}</p>
+
+            </div>
+
+            <div class="hero-buttons">
+
+                <a href="#experiences" class="btn-primary">
+                    Découvrir mon parcours →
+                </a>
+
+                <a href="#contact" class="btn-outline">
+                    Me contacter
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="code-window">
+
+                <div class="window-header">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <small>developer.ts</small>
+                </div>
+
+                <div class="code-content">
+
+                    <p class="code-comment">
+                        // Mon profil professionnel
+                    </p>
+
+                    <p>
+                        <span class="keyword">const</span>
+                        developer = &#123;
+                    </p>
+
+                    <p class="indent">
+                        name:
+                        <span class="string">'{{ nom }}'</span>,
+                    </p>
+
+                    <p class="indent">
+                        role:
+                        <span class="string">'Web Developer'</span>,
+                    </p>
+
+                    <p class="indent">
+                        specialty:
+                        <span class="string">'Web Engineering'</span>,
+                    </p>
+
+                    <p class="indent">
+                        available:
+                        <span class="keyword">true</span>
+                    </p>
+
+                    <p>&#125;;</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<app-profile></app-profile>
+
+<app-experiences></app-experiences>
+
+<app-formations></app-formations>
+
+<app-certifications></app-certifications>
+
+<app-competences></app-competences>
+
+<app-langues></app-langues>
+
+<app-projets></app-projets>
+
+<app-interets></app-interets>
+
+<app-contact></app-contact>
+
+<app-footer></app-footer>

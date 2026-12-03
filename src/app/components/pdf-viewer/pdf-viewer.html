@@ -1,0 +1,117 @@
+<div class="pdf-overlay" (click)="close()">
+
+  <section
+    class="pdf-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Visionneuse PDF"
+    (click)="$event.stopPropagation()">
+
+    <header class="pdf-header">
+
+      <div class="pdf-heading">
+
+        <span class="pdf-badge">PDF</span>
+
+        <h3>{{ document().name }}</h3>
+
+      </div>
+
+      <button
+        type="button"
+        class="close-button"
+        aria-label="Fermer"
+        (click)="close()">
+
+        ✕
+
+      </button>
+
+    </header>
+
+    <div class="pdf-toolbar">
+
+      <div class="toolbar-group">
+
+        <button
+          (click)="previousPage()"
+          [disabled]="loading() || error() || rendering() || currentPage() <= 1">
+
+          ‹
+
+        </button>
+
+        <span>
+          {{ currentPage() }} / {{ totalPages() }}
+        </span>
+
+        <button
+          (click)="nextPage()"
+          [disabled]="loading() || error() || rendering() || currentPage() >= totalPages()">
+
+          ›
+
+        </button>
+
+      </div>
+
+      <div class="toolbar-group">
+
+        <button
+          (click)="zoomOut()"
+          [disabled]="loading() || error() || rendering() || zoom() <= 0.6">
+
+          −
+
+        </button>
+
+        <span>{{ (zoom() * 100).toFixed(0) }} %</span>
+
+        <button
+          (click)="zoomIn()"
+          [disabled]="loading() || error() || rendering() || zoom() >= 2.5">
+
+          +
+
+        </button>
+
+      </div>
+
+      <a
+        class="download-button"
+        [href]="document().downloadUrl">
+
+        Télécharger ↓
+
+      </a>
+
+    </div>
+
+    <div class="pdf-content">
+
+      @if (loading()) {
+
+        <p class="status">
+          Chargement du document...
+        </p>
+
+      }
+
+      @if (error()) {
+
+        <p class="status error">
+          Impossible d'afficher ce document.
+        </p>
+
+      }
+
+      <canvas
+        #pdfCanvas
+        [hidden]="loading() || error()">
+      </canvas>
+
+    </div>
+
+  </section>
+
+</div>

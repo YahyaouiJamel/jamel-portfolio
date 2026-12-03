@@ -1,0 +1,104 @@
+.interets {
+    background: var(--bg-primary);
+}
+
+/* Grille */
+
+.interets-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+/* Cartes */
+
+.interet-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.interet-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary);
+    box-shadow: 0 15px 40px rgba(56, 189, 248, 0.08);
+}
+
+/* Icônes */
+
+.interet-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin-bottom: 25px;
+    font-size: 45px;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    transition: var(--transition);
+}
+
+.interet-card:hover .interet-icon {
+    transform: scale(1.1);
+    background: rgba(56, 189, 248, 0.15);
+}
+
+/* Contenu */
+
+.interet-card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.interet-card p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* Tags */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.tags span {
+    padding: 6px 12px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 20px;
+    color: var(--primary);
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+
+    .interets-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .interets-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

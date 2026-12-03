@@ -1,0 +1,159 @@
+.langues {
+    background: var(--bg-primary);
+}
+
+/* Grille */
+
+.langues-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+/* Cartes */
+
+.langue-card {
+    padding: 30px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.langue-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.08);
+}
+
+/* En-tête */
+
+.langue-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.drapeau {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    font-size: 40px;
+    background: rgba(56, 189, 248, 0.08);
+    border-radius: 12px;
+}
+
+/* Niveau linguistique */
+
+.niveau {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.native {
+    color: #4ade80;
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.learning {
+    color: var(--primary);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.basic {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+/* Informations */
+
+.langue-card h3 {
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.nom-original {
+    display: block;
+    color: var(--primary);
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Communication */
+
+.language-note {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 40px;
+    padding: 30px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(37, 99, 235, 0.12),
+        rgba(56, 189, 248, 0.04)
+    );
+
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+}
+
+.note-icon {
+    font-size: 45px;
+}
+
+.language-note h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.language-note p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+
+    .langues-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .langues-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .language-note {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+    }
+
+    .langue-card {
+        padding: 25px;
+    }
+
+}

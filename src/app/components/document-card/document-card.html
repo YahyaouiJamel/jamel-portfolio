@@ -1,0 +1,49 @@
+<article class="document-card">
+
+  <div class="document-icon">
+    PDF
+  </div>
+
+  <div class="document-info">
+
+    <span class="document-label">
+      DOCUMENT PROFESSIONNEL
+    </span>
+
+    <h3>{{ title }}</h3>
+
+    <p>Document PDF sécurisé</p>
+
+  </div>
+
+  <div class="document-actions">
+
+    <button
+      type="button"
+      class="btn-view"
+      (click)="openViewer()">
+
+      Consulter ↗
+
+    </button>
+
+    <a
+      class="btn-download"
+      [href]="document().downloadUrl">
+
+      Télécharger ↓
+
+    </a>
+
+  </div>
+
+</article>
+
+@if (viewerOpen()) {
+
+  <app-pdf-viewer
+    [document]="document()"
+    (closed)="closeViewer()">
+  </app-pdf-viewer>
+
+}

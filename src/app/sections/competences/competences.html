@@ -1,0 +1,97 @@
+<section id="competences" class="competences">
+
+    <div class="container">
+
+        <span class="section-label">
+            05 — EXPERTISE TECHNIQUE
+        </span>
+
+        <h2 class="section-title">
+            Compétences techniques
+        </h2>
+
+        <p class="section-description">
+            Technologies, outils et connaissances acquis
+            au cours de mes études, formations, expériences
+            professionnelles et projets personnels.
+        </p>
+
+        <!-- Compétences techniques -->
+
+        <div class="competences-grid">
+
+            @for (categorie of categories; track categorie.id) {
+
+                <article class="competence-card">
+
+                    <div class="competence-icon">
+                        {{ categorie.icon }}
+                    </div>
+
+                    <h3>{{ categorie.titre }}</h3>
+
+                    <p>{{ categorie.description }}</p>
+
+                    <div class="technologies">
+
+                        @for (tech of categorie.technologies; track tech) {
+
+                            <span>{{ tech }}</span>
+
+                        }
+
+                    </div>
+
+                </article>
+
+            }
+
+        </div>
+
+        <!-- Apprentissage continu -->
+
+        <div class="learning-section">
+
+            <div class="learning-header">
+
+                <span class="learning-icon">🚀</span>
+
+                <div>
+
+                    <h3>Apprentissage continu</h3>
+
+                    <p>
+                        Technologies que je développe actuellement
+                        à travers la pratique et mes projets personnels.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="learning-grid">
+
+                @for (item of apprentissages; track item.nom) {
+
+                    <article class="learning-card">
+
+                        <div class="learning-status">
+                            <span class="status-dot"></span>
+                            En progression
+                        </div>
+
+                        <h4>{{ item.nom }}</h4>
+
+                        <p>{{ item.niveau }}</p>
+
+                    </article>
+
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

@@ -1,0 +1,193 @@
+name: portfolio-local
+
+services:
+
+  # ==========================================
+  # CADDY - REVERSE PROXY
+  # ==========================================
+
+  caddy:
+    image: caddy@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8443:443"
+
+    volumes:
+      - ./proxy/Caddyfile.local:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+    networks:
+      public-network:
+
+      proxy-network:
+        ipv4_address: 172.30.50.2
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    security_opt:
+      - no-new-privileges:true
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          curl --fail --silent --show-error
+          --max-time 5
+          --cacert /data/caddy/pki/authorities/local/root.crt
+          --resolve localhost:443:127.0.0.1
+          https://localhost/api/health
+          --output /dev/null
+
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # ==========================================
+  # BACKEND - EXPRESS + ANGULAR
+  # ==========================================
+
+  backend:
+    image: jamel-portfolio:1.6.0
+
+    restart: unless-stopped
+
+    user: "1000:1000"
+
+    env_file:
+      - path: .env.local-test
+        format: raw
+
+    expose:
+      - "3000"
+
+    volumes:
+      - ./private-test:/app/backend/private:ro
+
+    networks:
+      - proxy-network
+      - redis-network
+
+    depends_on:
+      redis:
+        condition: service_healthy
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    read_only: true
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health', {signal: AbortSignal.timeout(4000)}).then(r => process.exit(r.status === 200 ? 0 : 1)).catch(() => process.exit(1))"
+
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  # ==========================================
+  # REDIS - SECURE SESSION STORAGE
+  # ==========================================
+
+  redis:
+    image: redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+
+    restart: unless-stopped
+
+    user: "999:1000"
+
+    env_file:
+      - path: .env.redis.local-test
+        format: raw
+
+    entrypoint:
+      - /bin/sh
+      - /etc/redis/entrypoint.sh
+
+    volumes:
+      - ./redis:/etc/redis:ro
+      - redis-data:/data
+
+    networks:
+      - redis-network
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    read_only: true
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777
+
+    mem_limit: 256m
+    cpus: 1.0
+    pids_limit: 100
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          REDISCLI_AUTH="$$REDIS_PASSWORD"
+          redis-cli ping | grep -qx PONG
+
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+# ==========================================
+# NETWORKS
+# ==========================================
+
+networks:
+
+  public-network:
+    driver: bridge
+
+  proxy-network:
+    driver: bridge
+    internal: true
+
+    ipam:
+      config:
+        - subnet: 172.30.50.0/24
+          gateway: 172.30.50.1
+          ip_range: 172.30.50.128/25
+
+  redis-network:
+    driver: bridge
+    internal: true
+
+    ipam:
+      config:
+        - subnet: 172.30.51.0/24
+
+# ==========================================
+# PERSISTENT VOLUMES
+# ==========================================
+
+volumes:
+
+  caddy-data:
+
+  caddy-config:
+
+  redis-data:

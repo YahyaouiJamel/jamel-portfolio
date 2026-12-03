@@ -1,0 +1,41 @@
+<div class="documents-section">
+
+  <h3 class="documents-title">
+    {{ title() }}
+  </h3>
+
+  @if (loading()) {
+
+    <p class="document-status">
+      Chargement des documents...
+    </p>
+
+  } @else if (error()) {
+
+    <p class="document-status error">
+      Documents temporairement indisponibles.
+    </p>
+
+  } @else if (documents().length === 0) {
+
+    <p class="document-status">
+      Aucun document disponible actuellement.
+    </p>
+
+  } @else {
+
+    <div class="documents-grid">
+
+      @for (document of documents(); track document.name) {
+
+        <app-document-card
+          [document]="document">
+        </app-document-card>
+
+      }
+
+    </div>
+
+  }
+
+</div>

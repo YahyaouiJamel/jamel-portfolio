@@ -1,0 +1,191 @@
+.certifications {
+    background: var(--bg-primary);
+}
+
+/* Compteur */
+
+.certifications-summary {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 35px;
+    padding: 30px;
+    max-width: 420px;
+    background: linear-gradient(
+        135deg,
+        rgba(37, 99, 235, 0.15),
+        rgba(56, 189, 248, 0.05)
+    );
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+}
+
+.summary-icon {
+    font-size: 45px;
+}
+
+.certifications-summary strong {
+    color: var(--primary);
+    font-size: 42px;
+    line-height: 1.2;
+}
+
+.certifications-summary p {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+/* Catégories */
+
+.certification-category {
+    margin-top: 65px;
+    scroll-margin-top: 110px;
+}
+
+.category-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.organisme-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px;
+    min-height: 65px;
+    padding: 15px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.category-header h3 {
+    font-size: 25px;
+}
+
+.category-header p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Grille */
+
+.certifications-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* Cartes */
+
+.certification-card {
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.certification-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.08);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.certificate-icon {
+    font-size: 30px;
+}
+
+.certificate-badge {
+    padding: 5px 10px;
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    border-radius: 20px;
+    color: #4ade80;
+    font-size: 11px;
+}
+
+.certification-card h4 {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Informations */
+
+.certificate-info {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.certificate-info p {
+    margin-bottom: 8px;
+}
+
+/* Technologies */
+
+.technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.technologies span {
+    padding: 6px 12px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 6px;
+    color: var(--primary);
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+
+    .certifications-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .certifications-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-header {
+        flex-wrap: wrap;
+    }
+
+    .category-header h3 {
+        font-size: 21px;
+    }
+
+    .certification-card {
+        padding: 20px;
+    }
+
+    .certifications-summary {
+        padding: 20px;
+    }
+
+}

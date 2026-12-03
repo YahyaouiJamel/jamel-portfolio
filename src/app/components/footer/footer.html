@@ -1,0 +1,64 @@
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <h3>
+                    <span>&lt;</span>
+                    JY
+                    <span>/&gt;</span>
+                </h3>
+
+                <h4>{{ nom }}</h4>
+
+                <p>{{ profession }}</p>
+
+            </div>
+
+            <div class="footer-technologies">
+
+                <p>Portfolio développé avec</p>
+
+                <div class="technologies">
+
+                    @for (tech of technologies; track tech) {
+
+                        <span>{{ tech }}</span>
+
+                    }
+
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                class="back-to-top"
+                (click)="retournerEnHaut()"
+                aria-label="Retour en haut de la page">
+
+                ↑
+
+            </button>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © {{ annee }} {{ nom }}.
+                Tous droits réservés.
+            </p>
+
+            <p>
+                Conçu et développé avec passion.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>

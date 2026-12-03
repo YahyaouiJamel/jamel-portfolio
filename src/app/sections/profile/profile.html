@@ -1,0 +1,64 @@
+<section id="profil" class="profile">
+
+    <div class="container">
+
+        <span class="section-label">
+            01 — PROFIL
+        </span>
+
+        <h2 class="section-title">
+            {{ titre }}
+        </h2>
+
+        <div class="profile-description">
+
+            @for (paragraphe of description; track paragraphe) {
+
+                <p>{{ paragraphe }}</p>
+
+            }
+
+        </div>
+
+        <h3 class="domaines-title">
+            Mes domaines de compétences
+        </h3>
+
+        <div class="domaines-grid">
+
+            @for (domaine of domaines; track domaine.id) {
+
+                <article class="domaine-card">
+
+                    <div class="domaine-icon">
+                        {{ domaine.icon }}
+                    </div>
+
+                    <h3>{{ domaine.titre }}</h3>
+
+                    <p>{{ domaine.description }}</p>
+
+                    <div class="technologies">
+
+                        @for (tech of domaine.technologies; track tech) {
+
+                            <span>{{ tech }}</span>
+
+                        }
+
+                    </div>
+
+                </article>
+
+            }
+
+        </div>
+
+    
+        <app-document-list
+            category="cv"
+            title="Mon curriculum vitae">
+        </app-document-list>
+    </div>
+
+</section>

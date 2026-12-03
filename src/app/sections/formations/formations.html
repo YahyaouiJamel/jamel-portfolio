@@ -1,0 +1,164 @@
+<section id="formations" class="formations">
+
+    <div class="container">
+
+        <span class="section-label">
+            03 — PARCOURS ACADÉMIQUE
+        </span>
+
+        <h2 class="section-title">
+            Diplômes & Formations
+        </h2>
+
+        <p class="section-description">
+            Mon parcours universitaire et mes formations
+            professionnelles dans le domaine de l'informatique.
+        </p>
+
+        <!-- DIPLÔMES UNIVERSITAIRES -->
+
+        <div id="diplomes" class="category">
+
+            <h3 class="category-title">
+                🎓 Diplômes universitaires
+            </h3>
+
+            <div class="diplomes-grid">
+
+                @for (diplome of diplomes; track diplome.id) {
+
+                    <article class="diplome-card">
+
+                        <div class="card-header">
+
+                            <div class="diplome-icon">
+                                {{ diplome.icon }}
+                            </div>
+
+                            <span class="niveau">
+                                {{ diplome.niveau }}
+                            </span>
+
+                        </div>
+
+                        <span class="periode">
+                            {{ diplome.periode }}
+                        </span>
+
+                        <h3>{{ diplome.titre }}</h3>
+
+                        <p class="specialite">
+                            {{ diplome.specialite }}
+                        </p>
+
+                        <p class="etablissement">
+                            {{ diplome.etablissement }}
+                        </p>
+
+                        <p class="localisation">
+                            📍 {{ diplome.localisation }}
+                        </p>
+
+                        @if (diplome.mention) {
+
+                            <div class="mention">
+                                Mention : {{ diplome.mention }}
+                            </div>
+
+                        }
+
+                    </article>
+
+                }
+
+            </div>
+
+        </div>
+
+        <!-- FORMATIONS PROFESSIONNELLES -->
+
+        <div id="formations-professionnelles" class="category">
+
+            <h3 class="category-title">
+                💻 Formations professionnelles
+            </h3>
+
+            <div class="formations-grid">
+
+                @for (formation of formations; track formation.id) {
+
+                    <article class="formation-card">
+
+                        <span class="periode">
+                            {{ formation.periode }}
+                        </span>
+
+                        <h3>{{ formation.titre }}</h3>
+
+                        <h4>{{ formation.etablissement }}</h4>
+
+                        <p class="localisation">
+                            📍 {{ formation.localisation }}
+                        </p>
+
+                        <p class="description">
+                            {{ formation.description }}
+                        </p>
+
+                        @if (formation.projet) {
+
+                            <div class="projet">
+
+                                <h5>Projet réalisé</h5>
+
+                                <p>{{ formation.projet }}</p>
+
+                            </div>
+
+                        }
+
+                        @if (formation.missions.length > 0) {
+
+                            <ul class="missions">
+
+                                @for (mission of formation.missions; track mission) {
+
+                                    <li>{{ mission }}</li>
+
+                                }
+
+                            </ul>
+
+                        }
+
+                        <div class="technologies">
+
+                            @for (tech of formation.technologies; track tech) {
+
+                                <span>{{ tech }}</span>
+
+                            }
+
+                        </div>
+
+                    </article>
+
+                }
+
+            </div>
+
+        </div>
+
+    
+        <app-document-list
+            category="diplomes"
+            title="Diplômes universitaires - Justificatifs">
+        </app-document-list>
+
+        <app-document-list
+            category="formations"
+            title="Attestations de formation">
+        </app-document-list>
+    </div>
+
+</section>
