@@ -78,9 +78,11 @@ function createAuthRoutes(loginLimiter) {
 
                 }
 
-                req.session.authenticated = true;
+req.session.authenticated = true;
 
-                req.session.loginAt = Date.now();
+req.session.role = 'admin';
+
+req.session.loginAt = Date.now();
 
 
                 // Sauvegarde de la session dans Redis
@@ -134,15 +136,21 @@ function createAuthRoutes(loginLimiter) {
     // 2. STATUT DE LA SESSION
     // ==========================================
 
-    router.get('/status', (req, res) => {
+router.get('/status', (req, res) => {
 
-        return res.json({
+    const authenticated = isAuthenticated(req);
 
-            authenticated: isAuthenticated(req)
+    return res.json({
 
-        });
+        authenticated,
+
+        role: authenticated
+            ? req.session.role
+            : null
 
     });
+
+});
 
 
     // ==========================================

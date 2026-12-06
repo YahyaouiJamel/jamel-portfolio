@@ -31,6 +31,8 @@ const validEnvironment = {
 
     SESSION_SECRET:
         'a'.repeat(128),
+        RECRUITER_ENCRYPTION_KEY:
+     'b'.repeat(64),
 
     REDIS_URL:
         'redis://:test-password@redis:6379',
@@ -240,6 +242,33 @@ test('Developpement : configuration locale valide', () => {
         assert.doesNotThrow(
             () => validateEnvironment()
         );
+
+    });
+
+});
+test('Chiffrement : cle absente refusee', () => {
+
+    withEnvironment({
+
+        RECRUITER_ENCRYPTION_KEY: ''
+
+    }, () => {
+
+        assert.throws(() => validateEnvironment());
+
+    });
+
+});
+
+test('Chiffrement : cle invalide refusee', () => {
+
+    withEnvironment({
+
+        RECRUITER_ENCRYPTION_KEY: '123456'
+
+    }, () => {
+
+        assert.throws(() => validateEnvironment());
 
     });
 

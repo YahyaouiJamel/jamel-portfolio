@@ -23,7 +23,24 @@ const categories = [
 
 router.use(requireAuth);
 
+function canAccessDocument(req, category, filename) {
 
+    if (req.session.role === 'admin') {
+        return true;
+    }
+
+    if (req.session.role !== 'recruiter') {
+        return false;
+    }
+
+    const permissions = req.recruiterAccess?.allowedDocuments;
+
+    return (
+        Array.isArray(permissions) &&
+        permissions.includes(`${category}/${filename}`)
+    );
+
+}
 // Vérification du nom du fichier
 
 function isValidFilename(filename) {
@@ -63,10 +80,11 @@ router.get('/:category', async (req, res) => {
         });
 
         const documents = files
-            .filter(file =>
-                file.isFile() &&
-                isValidFilename(file.name)
-            )
+.filter(file =>
+    file.isFile() &&
+    isValidFilename(file.name) &&
+    canAccessDocument(req, category, file.name)
+)
             .map(file => ({
 
                 name: file.name,
@@ -115,7 +133,17 @@ router.get('/:category/:filename', async (req, res) => {
         });
 
     }
+if (!canAccessDocument(req, category, filename)) {
 
+    return res.status(403).json({
+
+        success: false,
+
+        message: 'Accès à ce document interdit.'
+
+    });
+
+}
     try {
 
         const filePath = path.join(

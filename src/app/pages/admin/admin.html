@@ -1,0 +1,255 @@
+<div class="admin-page">
+
+    <header class="admin-header">
+
+        <div>
+            <span class="badge">ESPACE PRIVÉ</span>
+            <h1>Administration</h1>
+            <p>Gestion des accès recruteurs</p>
+        </div>
+
+        <a routerLink="/" class="btn secondary">
+            ← Portfolio
+        </a>
+
+    </header>
+
+    @if (notification()) {
+        <div class="notification" role="status">
+            {{ notification() }}
+        </div>
+    }
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span>Liens actifs</span>
+            <strong>{{ links().length }}</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Documents disponibles</span>
+            <strong>{{ documents().length }}</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Durée des invitations</span>
+            <strong>Illimitée</strong>
+        </div>
+
+    </div>
+
+    <section class="panel">
+
+        <h2>Créer une invitation</h2>
+
+        <form (ngSubmit)="createLink()" class="create-form">
+
+            <input
+                type="text"
+                name="label"
+                [(ngModel)]="label"
+                placeholder="Nom du recruteur ou de l'entreprise"
+                aria-label="Nom du recruteur ou de l'entreprise"
+                minlength="2"
+                maxlength="150"
+                required
+            >
+
+            <button
+                type="submit"
+                class="btn primary"
+                [disabled]="busy() || label.trim().length < 2">
+
+                + Générer un lien
+
+            </button>
+
+        </form>
+
+        @if (generatedLink()) {
+
+            <div class="generated-link">
+
+                <h3>Invitation générée</h3>
+
+                <div class="link-row">
+
+                    <input
+                        [value]="generatedLink()"
+                        aria-label="Lien d'invitation"
+                        readonly
+                    >
+
+                    <button
+                        class="btn primary"
+                        (click)="copyLink()">
+
+                        Copier
+
+                    </button>
+
+                </div>
+
+                <small>
+                    Ce lien est confidentiel. Partagez-le uniquement avec le recruteur concerné.
+                </small>
+
+            </div>
+
+        }
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <h2>Invitations recruteurs</h2>
+
+            <button
+                class="btn secondary"
+                [disabled]="loading()"
+                (click)="loadLinks()">
+
+                Actualiser
+
+            </button>
+
+        </div>
+
+        @if (loading()) {
+
+            <p>Chargement...</p>
+
+        } @else {
+
+            @for (access of links(); track access.id) {
+
+                <article class="access-card">
+
+                    <div class="access-info">
+
+                        <h3>{{ access.label }}</h3>
+
+                        <span class="active-status">
+                            ● Actif
+                        </span>
+
+                        <p>
+                            Créé le
+                            {{ access.createdAt | date:'dd/MM/yyyy HH:mm' }}
+                        </p>
+
+                        <p>
+                            {{ access.allowedDocuments.length }}
+                            document(s) autorisé(s)
+                        </p>
+
+                        <small>Expiration : aucune</small>
+
+                    </div>
+
+                   <div class="actions">
+
+    <button
+        type="button"
+        class="btn primary"
+        [disabled]="busy()"
+        (click)="recoverLink(access)">
+        📋 Copier le lien
+    </button>
+
+    <button
+        type="button"
+        class="btn secondary"
+        [disabled]="busy()"
+        (click)="editPermissions(access)">
+        Autorisations
+    </button>
+
+    <button
+        type="button"
+        class="btn danger"
+        [disabled]="busy()"
+        (click)="revokeLink(access)">
+        Révoquer
+    </button>
+
+</div>
+
+                </article>
+
+            } @empty {
+
+                <p>Aucune invitation disponible.</p>
+
+            }
+
+        }
+
+    </section>
+
+    @if (selectedAccess(); as access) {
+
+        <section class="panel">
+
+            <h2>Autorisations — {{ access.label }}</h2>
+
+            <p>Sélectionnez les documents accessibles.</p>
+
+            <div class="documents-grid">
+
+                @for (document of documents(); track documentKey(document)) {
+
+                    <label class="document-option">
+
+                        <input
+                            type="checkbox"
+                            [disabled]="busy()"
+                            [checked]="selectedDocuments().includes(documentKey(document))"
+                            (change)="toggleDocument(document)"
+                        >
+
+                        <div>
+                            <strong>{{ document.name }}</strong>
+                            <small>{{ document.category }}</small>
+                        </div>
+
+                    </label>
+
+                } @empty {
+
+                    <p>Aucun document disponible.</p>
+
+                }
+
+            </div>
+
+            <div class="actions">
+
+                <button
+                    class="btn primary"
+                    [disabled]="busy()"
+                    (click)="savePermissions()">
+
+                    Enregistrer
+
+                </button>
+
+                <button
+                    class="btn secondary"
+                    [disabled]="busy()"
+                    (click)="selectedAccess.set(null)">
+
+                    Annuler
+
+                </button>
+
+            </div>
+
+        </section>
+
+    }
+
+</div>

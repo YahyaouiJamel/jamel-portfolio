@@ -25,6 +25,10 @@ export class AuthService {
     private readonly authState = signal<boolean>(false);
 
     readonly isAuthenticated = this.authState.asReadonly();
+    private readonly roleState =
+    signal<'admin' | 'recruiter' | null>(null);
+
+readonly role = this.roleState.asReadonly();
 
 
     // Connexion
@@ -69,13 +73,16 @@ export class AuthService {
                 this.authState.set(
                     response.authenticated
                 );
+                this.roleState.set(
+    response.authenticated ? response.role ?? null : null
+);
 
             }),
 
             catchError(() => {
 
                 this.authState.set(false);
-
+this.roleState.set(null);
                 return of({
                     authenticated: false
                 });
@@ -99,6 +106,7 @@ logout(): Observable<LogoutResponse> {
             if (response.success) {
 
                 this.authState.set(false);
+                this.roleState.set(null);
 
             }
 
