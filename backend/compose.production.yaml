@@ -48,7 +48,7 @@ services:
       start_period: 60s
 
   backend:
-    image: jamel-portfolio:1.6.0
+    image: jamel-portfolio:1.6.1
     restart: unless-stopped
 
     user: "1000:1000"
@@ -66,10 +66,13 @@ services:
     networks:
       - proxy-network
       - redis-network
+      - egress-network
 
     depends_on:
       redis:
         condition: service_healthy
+      brevo-egress:
+        condition: service_started
 
     security_opt:
       - no-new-privileges:true
@@ -92,6 +95,36 @@ services:
       timeout: 5s
       retries: 3
       start_period: 20s
+
+  brevo-egress:
+    image: caddy@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+
+    user: "1000:1000"
+
+    volumes:
+      - ./egress/Caddyfile:/etc/caddy/Caddyfile:ro
+
+    networks:
+      - egress-network
+      - internet-network
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    read_only: true
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+      - /data:rw,noexec,nosuid,nodev,size=16m,uid=1000,gid=1000
+      - /config:rw,noexec,nosuid,nodev,size=16m,uid=1000,gid=1000
+
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 100
 
   redis:
     image: redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
@@ -160,6 +193,13 @@ networks:
     ipam:
       config:
         - subnet: 172.30.51.0/24
+
+  egress-network:
+    driver: bridge
+    internal: true
+
+  internet-network:
+    driver: bridge
 
 volumes:
   caddy-data:

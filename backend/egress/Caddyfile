@@ -1,0 +1,36 @@
+{
+    admin off
+    auto_https off
+}
+
+:8080 {
+
+    @brevo {
+        method POST
+        path /v3/smtp/email
+    }
+
+    handle @brevo {
+
+        reverse_proxy https://api.brevo.com {
+
+            header_up Host api.brevo.com
+            header_up -Cookie
+            header_up -Authorization
+            header_up -Forwarded
+            header_up -X-Forwarded-For
+            header_up -X-Forwarded-Host
+            header_up -X-Forwarded-Proto
+
+            transport http {
+                dial_timeout 5s
+                response_header_timeout 8s
+                tls_server_name api.brevo.com
+            }
+        }
+    }
+
+    handle {
+        respond "Forbidden" 403
+    }
+}

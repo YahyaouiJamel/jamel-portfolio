@@ -31,6 +31,7 @@ const {
 } = require('./routes/auth.routes');
 const privateRoutes = require('./routes/private.routes');
 const documentsRoutes = require('./routes/documents.routes');
+const { createContactRoutes } = require('./routes/contact.routes');
 
 const app = express();
 
@@ -111,6 +112,7 @@ validateEnvironment();
     const loginLimiter = await createLoginLimiter(redisClient);
 
 const authRoutes = createAuthRoutes(loginLimiter);
+const contactRoutes = await createContactRoutes(redisClient);
 
     let sessionStore;
 
@@ -365,6 +367,7 @@ cookie: {
     app.use('/api/private', privateRoutes);
 
     app.use('/api/documents', documentsRoutes);
+    app.use('/api/contact', contactRoutes);
 
 
 

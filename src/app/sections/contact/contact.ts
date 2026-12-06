@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, inject, signal } from '@angular/core';
+import { FormsModule, NgForm } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-contact',
@@ -8,6 +10,8 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './contact.scss'
 })
 export class Contact {
+
+  private http = inject(HttpClient);
 
   email = 'jamelyahyaoui2017@gmail.com';
   localisation = 'Scionzier, Haute-Savoie, France';
@@ -22,23 +26,52 @@ export class Contact {
     message: ''
   };
 
-  notification = '';
+  notification = signal('');
+  envoiEnCours = signal(false);
 
-  preparerMessage(): void {
+ envoyerMessage(form: NgForm): void {
 
-    const sujet = encodeURIComponent(this.contact.sujet);
+    if (this.envoiEnCours()) {
+      return;
+    }
 
-    const contenu = encodeURIComponent(
-      `Nom : ${this.contact.nom}\n` +
-      `Email : ${this.contact.email}\n\n` +
-      `${this.contact.message}`
-    );
+    this.envoiEnCours.set(true);
+    this.notification.set('');
 
-    window.location.href =
-      `mailto:${this.email}?subject=${sujet}&body=${contenu}`;
+    this.http.post<{ success: boolean; message: string }>(
+      '/api/contact',
+      this.contact
+    )
+    .pipe(
+      finalize(() => this.envoiEnCours.set(false))
+    )
+    .subscribe({
 
-    this.notification =
-      'Votre message est préparé. Finalisez son envoi dans votre application de messagerie.';
+      next: (response) => {
+
+        this.notification.set(response.message);
+
+if (response.success) {
+  form.resetForm({
+    nom: '',
+    email: '',
+    sujet: '',
+    message: ''
+  });
+}
+
+      },
+
+      error: (error) => {
+
+        this.notification.set(
+          error.error?.message ||
+          "Impossible d'envoyer le message. Réessayez plus tard."
+        );
+
+      }
+
+    });
 
   }
 

@@ -1,0 +1,178 @@
+:host {
+    display: block;
+    min-width: 0;
+}
+
+.competences {
+    padding: 80px 0;
+}
+
+.competences-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.competence-card {
+    min-width: 0;
+    padding: 24px;
+    background: #111c2e;
+    border: 1px solid rgba(56, 189, 248, 0.15);
+    border-radius: 16px;
+    transition: border-color 0.3s, transform 0.3s;
+
+    &:hover {
+        transform: translateY(-4px);
+        border-color: #38bdf8;
+    }
+
+    h3 {
+        color: #f1f5f9;
+        font-size: 18px;
+        margin: 16px 0 12px;
+        overflow-wrap: anywhere;
+    }
+
+    p {
+        color: #94a3b8;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+}
+
+.competence-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    font-size: 26px;
+    background: rgba(56, 189, 248, 0.1);
+    border-radius: 12px;
+}
+
+.technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    span {
+        max-width: 100%;
+        padding: 6px 12px;
+        border-radius: 8px;
+        background: rgba(56, 189, 248, 0.08);
+        border: 1px solid rgba(56, 189, 248, 0.15);
+        color: #7dd3fc;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+}
+
+.learning-section {
+    margin-top: 48px;
+    padding: 28px;
+    background: #111c2e;
+    border: 1px solid rgba(56, 189, 248, 0.15);
+    border-radius: 16px;
+}
+
+.learning-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+
+    h3 {
+        color: #f1f5f9;
+        margin-bottom: 8px;
+    }
+
+    p {
+        color: #94a3b8;
+        line-height: 1.6;
+    }
+}
+
+.learning-icon {
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.learning-card {
+    min-width: 0;
+    padding: 18px;
+    background: #0f172a;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 12px;
+
+    h4 {
+        color: #f1f5f9;
+        margin: 12px 0 8px;
+    }
+
+    p {
+        color: #94a3b8;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+}
+
+.learning-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #34d399;
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    background: #34d399;
+    border-radius: 50%;
+}
+
+@media (max-width: 1024px) {
+    .competences-grid,
+    .learning-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .competences {
+        padding: 48px 0;
+    }
+
+    .competences-grid,
+    .learning-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .competence-card {
+        padding: 20px;
+    }
+
+    .learning-section {
+        padding: 16px;
+        margin-top: 32px;
+    }
+
+    .learning-header {
+        gap: 12px;
+    }
+
+    .technologies span {
+        padding: 6px 10px;
+    }
+}

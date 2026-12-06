@@ -120,7 +120,7 @@
 
                 <form
                     #contactForm="ngForm"
-                    (ngSubmit)="contactForm.valid && preparerMessage()">
+                    (ngSubmit)="contactForm.valid && envoyerMessage(contactForm)">
 
                     <div class="form-group">
 
@@ -215,24 +215,26 @@
 
                     </div>
 
-                    <button
-                        type="submit"
-                        class="btn-primary submit-btn"
-                        [disabled]="contactForm.invalid">
+<button
+    type="submit"
+    class="btn-primary submit-btn"
+    [disabled]="contactForm.invalid || envoiEnCours()">
 
-                        Préparer le message →
+    @if (envoiEnCours()) {
+        Envoi en cours...
+    } @else {
+        Envoyer le message →
+    }
 
-                    </button>
+</button>
 
-                    @if (notification) {
+@if (notification()) {
 
-                        <div class="notification" role="status">
+    <div class="notification" role="status">
+        {{ notification() }}
+    </div>
 
-                            {{ notification }}
-
-                        </div>
-
-                    }
+}
 
                 </form>
 
