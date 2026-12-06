@@ -85,9 +85,49 @@ async function createLoginLimiter(redisClient) {
 
 }
 
+async function createRecruiterLimiter(redisClient) {
 
+    if (!redisClient) {
+        throw new Error('Redis obligatoire pour les accès recruteurs.');
+    }
+
+    const { RedisStore } = await import('rate-limit-redis');
+
+    return rateLimit({
+
+        store: new RedisStore({
+
+            sendCommand: (...args) =>
+                redisClient.sendCommand(args),
+
+            prefix: 'portfolio:ratelimit:recruiter:'
+
+        }),
+
+        windowMs: 15 * 60 * 1000,
+
+        limit: 10,
+
+        standardHeaders: 'draft-8',
+
+        legacyHeaders: false,
+
+        skipSuccessfulRequests: true,
+
+        passOnStoreError: false,
+
+        message: {
+            success: false,
+            message: 'Trop de tentatives. Réessayez dans 15 minutes.'
+        }
+
+    });
+
+}
 module.exports = {
 
-    createLoginLimiter
+    createLoginLimiter,
+
+    createRecruiterLimiter
 
 };

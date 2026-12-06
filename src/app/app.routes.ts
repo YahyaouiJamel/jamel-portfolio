@@ -6,6 +6,8 @@ import { Login } from './pages/login/login';
 
 import { authGuard } from './guards/auth-guard';
 
+import { adminGuard } from './guards/admin-guard';
+
 
 export const routes: Routes = [
 
@@ -14,6 +16,17 @@ export const routes: Routes = [
         component: Home,
         canActivate: [authGuard],
         title: 'Portfolio Professionnel'
+    },
+
+    {
+        path: 'admin',
+        loadComponent: () =>
+            import('./pages/admin/admin')
+                .then(m => m.Admin),
+
+        canActivate: [adminGuard],
+
+        title: 'Administration | Portfolio'
     },
 
     {

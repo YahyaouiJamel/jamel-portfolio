@@ -15,7 +15,7 @@ import { AuthService } from '../../services/auth';
 export class Navbar {
 
 private readonly authService = inject(AuthService);
-
+readonly role = this.authService.role;
 readonly logoutLoading = signal(false);
 
 readonly logoutError = signal('');

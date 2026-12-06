@@ -18,6 +18,8 @@ export interface AuthStatus {
 
     authenticated: boolean;
 
+    role?: 'admin' | 'recruiter' | null;
+
 }
 export interface LogoutResponse {
 

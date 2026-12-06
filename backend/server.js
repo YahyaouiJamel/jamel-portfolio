@@ -1,5 +1,19 @@
 require('dotenv').config();
+const {
+    createRecruiterAdminRoutes
+} = require('./routes/recruiter-admin.routes');
 
+const {
+    createRecruiterAuthRoutes
+} = require('./routes/recruiter-auth.routes');
+
+const {
+    createRecruiterGuard
+} = require('./middleware/recruiter.middleware');
+
+const {
+    createRecruiterLimiter
+} = require('./config/rate-limit');
 const {
     validateEnvironment
 } = require('./config/env');
@@ -110,7 +124,17 @@ validateEnvironment();
 
     const redisClient = await connectRedis();
     const loginLimiter = await createLoginLimiter(redisClient);
+const recruiterLimiter =
+    await createRecruiterLimiter(redisClient);
 
+const recruiterAdminRoutes =
+    createRecruiterAdminRoutes(redisClient);
+
+const recruiterAuthRoutes =
+    createRecruiterAuthRoutes(redisClient, recruiterLimiter);
+
+const recruiterGuard =
+    createRecruiterGuard(redisClient);
 const authRoutes = createAuthRoutes(loginLimiter);
 const contactRoutes = await createContactRoutes(redisClient);
 
@@ -361,8 +385,52 @@ cookie: {
     // ==========================================
 
     app.use('/api', csrfProtection);
+app.use('/api/recruiter/auth', recruiterAuthRoutes);
+// Page publique d'invitation recruteur
 
-    app.use('/api/auth', authRoutes);
+app.get('/access', (req, res) => {
+
+    res.setHeader('Cache-Control', 'no-store');
+
+    res.setHeader('Referrer-Policy', 'no-referrer');
+
+    return res.sendFile(
+        path.join(LOGIN_DIR, 'access.html')
+    );
+
+});
+
+
+app.get('/login-assets/access.css', (req, res) => {
+
+    res.setHeader('Cache-Control', 'no-store');
+
+    return res.sendFile(
+        path.join(LOGIN_DIR, 'access.css')
+    );
+
+});
+
+
+app.get('/login-assets/access.js', (req, res) => {
+
+    res.setHeader('Cache-Control', 'no-store');
+
+    return res.sendFile(
+        path.join(LOGIN_DIR, 'access.js')
+    );
+
+});
+
+app.get('/api/auth/status', recruiterGuard);
+
+app.use('/api/auth', authRoutes);
+
+app.use('/api/admin/recruiters', recruiterAdminRoutes);
+
+app.use('/api/private', recruiterGuard);
+app.use('/api/documents', recruiterGuard);
+app.use('/api/contact', recruiterGuard);
 
     app.use('/api/private', privateRoutes);
 
@@ -392,7 +460,7 @@ cookie: {
 
     app.get('/login', (req, res) => {
 
-        if (isAuthenticated(req)) {
+       if (isAuthenticated(req) && req.session.role === 'admin') {
 
             return res.redirect('/');
 
@@ -426,7 +494,26 @@ cookie: {
 
     });
 
+app.get('/admin', (req, res) => {
 
+    res.setHeader('Cache-Control', 'no-store');
+
+    if (!isAuthenticated(req)) {
+        return res.redirect('/login');
+    }
+
+    if (req.session.role !== 'admin') {
+        return res.sendStatus(403);
+    }
+
+    return res.sendFile(ANGULAR_INDEX, {
+        cacheControl: false,
+        lastModified: false
+    });
+
+});
+
+app.use(recruiterGuard);
     // ==========================================
     // 9. PROTECTION DU PORTFOLIO ANGULAR
     // ==========================================

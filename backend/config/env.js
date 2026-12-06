@@ -261,7 +261,17 @@ if (isProduction && !httpsEnabled) {
     }
 
 }
+// ==========================================
+// VALIDATION DE LA CLE RECRUTEUR
+// ==========================================
 
+if (!/^[a-fA-F0-9]{64}$/.test(
+    env.RECRUITER_ENCRYPTION_KEY || ''
+)) {
+    errors.push(
+        'RECRUITER_ENCRYPTION_KEY invalide ou absente.'
+    );
+}
 
 // ==========================================
 // 9. VALIDATION FINALE
