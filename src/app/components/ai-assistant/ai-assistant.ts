@@ -62,11 +62,30 @@ const chat = (this.host.nativeElement as HTMLElement)
   readonly error = signal('');
 
   question = '';
+  readonly suggestedQuestions = [
+  { icon: '👤', label: 'Profil', question: 'Présentez le profil professionnel de Jamel.' },
+  { icon: '💼', label: 'Expériences', question: 'Quelles sont ses expériences professionnelles ?' },
+  { icon: '💻', label: 'Compétences', question: 'Quelles sont ses compétences techniques ?' },
+  { icon: '🎓', label: 'Formations', question: 'Quels sont ses diplômes et formations ?' },
+  { icon: '🏅', label: 'Certifications', question: 'Quelles certifications possède-t-il ?' },
+  { icon: '🚀', label: 'Projets', question: 'Quels projets a-t-il réalisés ?' },
+  { icon: '🌍', label: 'Langues', question: 'Quelles langues parle-t-il ?' },
+  { icon: '📅', label: 'Disponibilité', question: 'Est-il disponible pour un emploi ?' }
+];
+
+selectQuestion(question: string): void {
+  if (this.loading()) {
+    return;
+  }
+
+  this.question = question;
+  this.sendMessage();
+}
 
   readonly messages = signal<ChatMessage[]>([
     {
       role: 'assistant',
-      content: 'Bonjour ! Je suis l’assistant IA de Jamel. Posez-moi vos questions sur son parcours professionnel.'
+    content: 'Bonjour ! Je suis l’assistant IA de Jamel Yahyaoui. Comment puis-je vous renseigner sur son parcours professionnel ?'
     }
   ]);
 

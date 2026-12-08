@@ -49,7 +49,31 @@
         </div>
 
       }
+@if (messages().length === 1 && !loading()) {
+  <div class="suggested-questions">
 
+    <p>Questions suggérées</p>
+
+    <div class="suggestions-grid">
+
+      @for (suggestion of suggestedQuestions; track suggestion.label) {
+
+        <button
+          type="button"
+          class="suggestion-button"
+          (click)="selectQuestion(suggestion.question)">
+
+          <span aria-hidden="true">{{ suggestion.icon }}</span>
+          {{ suggestion.label }}
+
+        </button>
+
+      }
+
+    </div>
+
+  </div>
+}
       @if (loading()) {
         <div class="typing">
           L'assistant prépare sa réponse...

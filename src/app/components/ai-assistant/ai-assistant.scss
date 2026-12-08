@@ -315,3 +315,54 @@ button:focus-visible {
     scroll-behavior: auto;
   }
 }
+/* Suggested questions */
+
+.suggested-questions {
+  width: 100%;
+
+  p {
+    margin: 0 0 12px;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+.suggestions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.suggestion-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid var(--ai-border);
+  border-radius: 10px;
+  background: var(--ai-card);
+  color: var(--ai-text);
+  font-family: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+
+  span {
+    font-size: 16px;
+  }
+
+  &:hover {
+    background: rgba(34, 211, 238, 0.12);
+    border-color: var(--ai-cyan);
+    color: var(--ai-cyan);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suggestion-button {
+    transition: none;
+  }
+}
