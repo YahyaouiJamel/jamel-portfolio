@@ -79,6 +79,7 @@ COPY --from=angular-build --chown=node:node \
 RUN mkdir -p /app/backend/private \
     && chown node:node /app/backend/private
 COPY --chown=node:node backend/services/ ./services/
+COPY --chown=node:node backend/knowledge/profile.json ./knowledge/profile.json
 # Run application as non-root
 USER node
 

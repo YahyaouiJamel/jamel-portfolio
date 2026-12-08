@@ -10,8 +10,7 @@ import { Projets } from '../../sections/projets/projets';
 import { Interets } from '../../sections/interets/interets';
 import { Contact } from '../../sections/contact/contact';
 import { Footer } from '../../components/footer/footer';
-
-
+import { AiAssistant } from '../../components/ai-assistant/ai-assistant';
 @Component({
   selector: 'app-home',
   imports: [
@@ -25,7 +24,8 @@ import { Footer } from '../../components/footer/footer';
   Projets,
   Interets,
   Contact,
-  Footer
+  Footer,
+  AiAssistant
 ],
   templateUrl: './home.html',
   styleUrl: './home.scss'

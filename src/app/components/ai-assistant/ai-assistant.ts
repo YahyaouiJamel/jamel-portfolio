@@ -1,0 +1,116 @@
+import {
+  Component,
+  inject,
+  signal,
+  DestroyRef,
+  ElementRef,
+  afterEveryRender
+} from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { finalize } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { AiAssistantService } from '../../services/ai-assistant';
+
+interface ChatMessage {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
+@Component({
+  selector: 'app-ai-assistant',
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: './ai-assistant.html',
+  styleUrl: './ai-assistant.scss'
+})
+export class AiAssistant {
+
+  private readonly assistantService = inject(AiAssistantService);
+  private readonly destroyRef = inject(DestroyRef);
+private readonly host = inject(ElementRef<HTMLElement>);
+private lastScrollState = '';
+
+constructor() {
+  afterEveryRender(() => {
+    const state = JSON.stringify([
+      this.isOpen(),
+      this.messages(),
+      this.loading(),
+      this.error()
+    ]);
+
+    if (state === this.lastScrollState) {
+      return;
+    }
+
+    this.lastScrollState = state;
+
+    if (!this.isOpen()) {
+      return;
+    }
+
+const chat = (this.host.nativeElement as HTMLElement)
+  .querySelector<HTMLElement>('.chat-messages');
+
+    if (chat) {
+      chat.scrollTop = chat.scrollHeight;
+    }
+  });
+}
+  readonly isOpen = signal(false);
+  readonly loading = signal(false);
+  readonly error = signal('');
+
+  question = '';
+
+  readonly messages = signal<ChatMessage[]>([
+    {
+      role: 'assistant',
+      content: 'Bonjour ! Je suis l’assistant IA de Jamel. Posez-moi vos questions sur son parcours professionnel.'
+    }
+  ]);
+
+  toggleChat(): void {
+    this.isOpen.update(value => !value);
+  }
+
+  sendMessage(): void {
+    const question = this.question.trim();
+
+    if (question.length < 3 || question.length > 500 || this.loading()) {
+      return;
+    }
+
+    this.error.set('');
+    this.question = '';
+
+    this.messages.update(messages => [
+      ...messages,
+      { role: 'user', content: question }
+    ]);
+
+    this.loading.set(true);
+
+    this.assistantService.ask(question)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.loading.set(false))
+      )
+      .subscribe({
+        next: response => {
+          this.messages.update(messages => [
+            ...messages,
+            { role: 'assistant', content: response.answer }
+          ]);
+        },
+
+        error: err => {
+          this.error.set(
+            err.status === 429
+              ? 'Limite atteinte ou assistant occupé. Réessayez plus tard.'
+              : 'Assistant temporairement indisponible.'
+          );
+        }
+      });
+  }
+}

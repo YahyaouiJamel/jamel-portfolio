@@ -1,0 +1,94 @@
+<button
+  type="button"
+  class="assistant-toggle"
+  (click)="toggleChat()"
+  [attr.aria-expanded]="isOpen()"
+  aria-controls="assistant-panel">
+
+  {{ isOpen() ? '✕ Fermer' : '✦ Discuter avec mon assistant IA' }}
+
+</button>
+
+@if (isOpen()) {
+
+  <section id="assistant-panel"
+           class="assistant-panel"
+           aria-label="Assistant IA">
+
+    <header class="assistant-header">
+      <div class="assistant-avatar">IA</div>
+
+      <div>
+        <h3>Assistant professionnel</h3>
+        <span>Français · العربية · English</span>
+      </div>
+
+      <button
+        type="button"
+        class="close-button"
+        aria-label="Fermer"
+        (click)="toggleChat()">
+        ✕
+      </button>
+    </header>
+
+    <div class="chat-messages"
+         role="log"
+         aria-live="polite">
+
+      @for (message of messages(); track $index) {
+
+        <div
+          class="message"
+          [class.user-message]="message.role === 'user'"
+          [class.assistant-message]="message.role === 'assistant'"
+          dir="auto">
+
+          {{ message.content }}
+
+        </div>
+
+      }
+
+      @if (loading()) {
+        <div class="typing">
+          L'assistant prépare sa réponse...
+        </div>
+      }
+
+      @if (error()) {
+        <div class="error-message" role="alert">
+          {{ error() }}
+        </div>
+      }
+
+    </div>
+
+    <form class="chat-form" (ngSubmit)="sendMessage()">
+
+      <input
+        type="text"
+        name="question"
+        [(ngModel)]="question"
+        placeholder="Posez votre question..."
+        aria-label="Votre question"
+        maxlength="500"
+        autocomplete="off"
+        dir="auto"
+        [disabled]="loading()">
+
+      <button
+        type="submit"
+        [disabled]="loading() || question.trim().length < 3">
+        Envoyer
+      </button>
+
+    </form>
+
+    <footer class="assistant-footer">
+      Assistant IA local · Les réponses peuvent contenir des erreurs.
+    </footer>
+
+  </section>
+
+}
