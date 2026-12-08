@@ -1,3 +1,10 @@
+const {
+    createAssistantRoutes
+} = require('./routes/assistant.routes');
+
+const {
+    createAssistantLimiters
+} = require('./config/rate-limit');
 require('dotenv').config();
 const {
     createRecruiterAdminRoutes
@@ -137,6 +144,11 @@ const recruiterGuard =
     createRecruiterGuard(redisClient);
 const authRoutes = createAuthRoutes(loginLimiter);
 const contactRoutes = await createContactRoutes(redisClient);
+const assistantLimiters =
+    await createAssistantLimiters(redisClient);
+
+const assistantRoutes =
+    createAssistantRoutes(assistantLimiters, redisClient);
 
     let sessionStore;
 
@@ -436,7 +448,11 @@ app.use('/api/contact', recruiterGuard);
 
     app.use('/api/documents', documentsRoutes);
     app.use('/api/contact', contactRoutes);
-
+app.use(
+    '/api/assistant',
+    recruiterGuard,
+    assistantRoutes
+);
 
 
     // Bloquer les routes API inexistantes

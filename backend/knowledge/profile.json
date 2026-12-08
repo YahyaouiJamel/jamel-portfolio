@@ -1,0 +1,170 @@
+{
+  "profile": {
+    "name": "Jamel Yahyaoui",
+    "title": "Développeur Web & Informaticien",
+    "location": "Scionzier, Haute-Savoie, France",
+    "availability": "Disponible pour un emploi",
+    "specialization": "Ingénierie du Web",
+    "summary": "Informaticien spécialisé en développement web, création de sites WordPress, gestion des systèmes informatiques et support technique."
+  },
+  "contact": {
+    "linkedin": "https://www.linkedin.com/in/jamel-yahyaoui",
+    "github": "https://github.com/YahyaouiJamel",
+    "portfolio": "https://portfolio-jamel.duckdns.org"
+  },
+  "experiences": [
+    {
+      "position": "Développeur Web CMS",
+      "company": "RZprod",
+      "period": "2024-2025",
+      "missions": [
+        "Développement de sites WordPress",
+        "Intégration de contenus",
+        "Création du site web de l'entreprise"
+      ]
+    },
+    {
+      "position": "Responsable IT",
+      "company": "ISIE",
+      "period": "2023-2024",
+      "missions": [
+        "Gestion des systèmes informatiques",
+        "Maintenance informatique",
+        "Support technique",
+        "Sécurité informatique"
+      ]
+    },
+    {
+      "position": "Enseignant remplaçant en informatique",
+      "company": "Établissement scolaire public",
+      "period": "Février-Mars 2022",
+      "missions": [
+        "Enseignement de l'informatique",
+        "Accompagnement pédagogique"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Mastère professionnel en informatique",
+      "specialization": "Ingénierie du Web",
+      "institution": "ISLAIB Béja",
+      "period": "2018-2019",
+      "grade": "Assez bien"
+    },
+    {
+      "degree": "Licence appliquée en informatique",
+      "specialization": "Technologies du multimédia et du Web",
+      "institution": "ISLAIB Béja",
+      "period": "2014-2017"
+    },
+    {
+      "degree": "Baccalauréat en sciences informatiques",
+      "institution": "Lycée 2 Mars 1934, Tabarka",
+      "period": "2012"
+    }
+  ],
+  "professionalTraining": [
+    {
+      "title": "Formation en développement Full Stack",
+      "institution": "ELIFE Béja",
+      "period": "Mai-Décembre 2022",
+      "technologies": ["MEAN Stack", "Java"]
+    }
+  ],
+  "internships": [
+    {
+      "title": "Stage de fin d'études Mastère",
+      "institution": "ISLAIB Béja",
+      "period": "Janvier-Juin 2019",
+      "project": "Application de gestion des projets de fin d'études"
+    },
+    {
+      "title": "Stage de fin d'études Licence",
+      "institution": "ISLAIB Béja",
+      "period": "Mars-Juin 2017",
+      "project": "Application mobile universitaire"
+    },
+    {
+      "title": "Stage informatique",
+      "institution": "Tunisie Telecom",
+      "period": "Juin 2016",
+      "project": "Application de gestion des stocks"
+    }
+  ],
+  "skills": {
+    "frontend": ["HTML5", "CSS3", "JavaScript", "AngularJS"],
+    "backend": ["PHP", "Java", "Spring Boot", "Node.js", "Express.js"],
+    "cms": ["WordPress"],
+    "databases": ["SQL", "MySQL", "MongoDB", "Redis"],
+    "devops": ["Docker", "Docker Compose", "Git", "GitHub", "Linux", "Oracle Cloud", "Caddy"],
+    "it": ["Maintenance informatique", "Support technique", "Systèmes et réseaux"],
+    "security": ["HTTPS", "Authentification", "Gestion des sessions", "Contrôle des accès"]
+  },
+  "projects": [
+    {
+      "name": "Portfolio professionnel sécurisé",
+      "year": "2026",
+      "technologies": ["Angular", "TypeScript", "Node.js", "Express", "Redis", "Docker", "Oracle Cloud"],
+      "features": [
+        "Authentification sécurisée",
+        "Administration des accès recruteurs",
+        "Invitations personnalisées",
+        "Permissions des documents",
+        "Chiffrement AES-256-GCM",
+        "Déploiement cloud"
+      ]
+    },
+    {
+      "name": "Site web RZprod",
+      "year": "2024-2025",
+      "technologies": ["WordPress"]
+    },
+    {
+      "name": "Application de gestion des voyages",
+      "year": "2022",
+      "technologies": ["MEAN Stack"]
+    },
+    {
+      "name": "Application de gestion des PFE",
+      "year": "2019",
+      "technologies": ["AngularJS", "Spring Boot"]
+    },
+    {
+      "name": "Réseau social universitaire",
+      "year": "2017",
+      "technologies": ["Android Studio", "Java"]
+    },
+    {
+      "name": "Application de gestion des stocks",
+      "year": "2016",
+      "technologies": ["HTML", "CSS", "PHP"]
+    }
+  ],
+  "certificationProviders": [
+    "Microsoft",
+    "IBM",
+    "LinkedIn Learning",
+    "Udemy"
+  ],
+  "languages": [
+    {
+      "language": "Arabe",
+      "level": "Langue maternelle"
+    },
+    {
+      "language": "Français",
+      "level": "Intermédiaire"
+    },
+    {
+      "language": "Anglais",
+      "level": "Notions de base"
+    }
+  ],
+  "interests": [
+    "Informatique",
+    "Nouvelles technologies",
+    "Photographie",
+    "Plongée sous-marine"
+  ]
+}

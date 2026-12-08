@@ -124,10 +124,57 @@ async function createRecruiterLimiter(redisClient) {
     });
 
 }
+async function createAssistantLimiters(redisClient) {
+    if (!redisClient) {
+        throw new Error('Redis obligatoire pour l’assistant IA.');
+    }
+
+    const { RedisStore } = await import('rate-limit-redis');
+
+    function createLimiter(prefix, limit, keyGenerator) {
+        return rateLimit({
+            store: new RedisStore({
+                sendCommand: (...args) =>
+                    redisClient.sendCommand(args),
+                prefix
+            }),
+
+            windowMs: 60 * 60 * 1000,
+
+            limit,
+
+            ...(keyGenerator ? { keyGenerator } : {}),
+
+            standardHeaders: 'draft-8',
+
+            legacyHeaders: false,
+
+            passOnStoreError: false,
+
+            message: {
+                success: false,
+                message: 'Limite de questions atteinte. Réessayez plus tard.'
+            }
+        });
+    }
+
+    return [
+        createLimiter(
+            'portfolio:ratelimit:assistant:ip:',
+            20
+        ),
+
+        createLimiter(
+            'portfolio:ratelimit:assistant:access:',
+            10,
+            req => req.session.role === 'admin'
+                ? 'admin'
+                : req.session.accessHash
+        )
+    ];
+}
 module.exports = {
-
     createLoginLimiter,
-
-    createRecruiterLimiter
-
+    createRecruiterLimiter,
+    createAssistantLimiters
 };
