@@ -47,7 +47,7 @@ services:
       retries: 3
       start_period: 60s
   backend:
-    image: jamel-portfolio:1.8.0
+    image: jamel-portfolio:1.8.1
     restart: unless-stopped
 
     user: "1000:1000"
