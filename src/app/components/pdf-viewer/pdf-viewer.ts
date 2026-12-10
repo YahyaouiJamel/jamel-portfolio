@@ -30,12 +30,15 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
 
   readonly canvas =
     viewChild.required<ElementRef<HTMLCanvasElement>>('pdfCanvas');
+    readonly pdfContent =
+  viewChild.required<ElementRef<HTMLDivElement>>('pdfContent');
 
   readonly loading = signal(true);
   readonly error = signal(false);
   readonly currentPage = signal(1);
   readonly totalPages = signal(0);
-  readonly zoom = signal(1.2);
+  readonly zoom = signal(1);
+readonly autoFit = signal(true);
   readonly rendering = signal(false);
 
   private pdf: pdfjsLib.PDFDocumentProxy | null = null;
@@ -102,7 +105,27 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
       );
 
       if (this.destroyed) return;
+if (this.autoFit()) {
+  const container = this.pdfContent().nativeElement;
+  const original = page.getViewport({ scale: 1 });
+  const style = getComputedStyle(container);
 
+  const width = container.clientWidth
+    - parseFloat(style.paddingLeft)
+    - parseFloat(style.paddingRight);
+
+  const height = container.clientHeight
+    - parseFloat(style.paddingTop)
+    - parseFloat(style.paddingBottom);
+
+  const scale = Math.min(
+    width / original.width,
+    height / original.height,
+    2
+  );
+
+  this.zoom.set(Math.max(0.01, scale));
+}
       const viewport = page.getViewport({
         scale: this.zoom()
       });
@@ -160,33 +183,31 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
     void this.renderPage();
   }
 
-  zoomIn(): void {
+zoomIn(): void {
+  if (this.zoom() >= 2 || this.rendering()) return;
 
-    if (
-      this.zoom() >= 2.5 ||
-      this.rendering()
-    ) return;
+  this.autoFit.set(false);
+  this.zoom.update(value => Math.min(2, value * 1.2));
 
-    this.zoom.update(
-      value => Math.min(2.5, value + 0.2)
-    );
+  void this.renderPage();
+}
 
-    void this.renderPage();
-  }
+zoomOut(): void {
+  if (this.zoom() <= 0.1 || this.rendering()) return;
 
-  zoomOut(): void {
+  this.autoFit.set(false);
+  this.zoom.update(value => Math.max(0.1, value / 1.2));
 
-    if (
-      this.zoom() <= 0.6 ||
-      this.rendering()
-    ) return;
+  void this.renderPage();
+}
 
-    this.zoom.update(
-      value => Math.max(0.6, value - 0.2)
-    );
+fitPage(): void {
+  if (this.rendering()) return;
 
-    void this.renderPage();
-  }
+  this.autoFit.set(true);
+
+  void this.renderPage();
+}
 
   close(): void {
     this.closed.emit();
