@@ -1,3 +1,4 @@
+
 import {
   Component,
   ElementRef,
@@ -11,10 +12,7 @@ import {
 } from '@angular/core';
 
 import type * as pdfjsLib from 'pdfjs-dist';
-
-import {
-  PortfolioDocument
-} from '../../models/document.model';
+import { PortfolioDocument } from '../../models/document.model';
 
 @Component({
   selector: 'app-pdf-viewer',
@@ -25,34 +23,25 @@ import {
 export class PdfViewer implements AfterViewInit, OnDestroy {
 
   readonly document = input.required<PortfolioDocument>();
-
   readonly closed = output<void>();
 
-  readonly canvas =
-    viewChild.required<ElementRef<HTMLCanvasElement>>('pdfCanvas');
-    readonly pdfContent =
-  viewChild.required<ElementRef<HTMLDivElement>>('pdfContent');
+  readonly pdfContent =
+    viewChild.required<ElementRef<HTMLDivElement>>('pdfContent');
 
   readonly loading = signal(true);
   readonly error = signal(false);
-  readonly currentPage = signal(1);
   readonly totalPages = signal(0);
   readonly zoom = signal(1);
-readonly autoFit = signal(true);
+  readonly autoFit = signal(true);
   readonly rendering = signal(false);
 
   private pdf: pdfjsLib.PDFDocumentProxy | null = null;
-
   private loadingTask: pdfjsLib.PDFDocumentLoadingTask | null = null;
-
   private renderTask: pdfjsLib.RenderTask | null = null;
-
   private destroyed = false;
 
   async ngAfterViewInit(): Promise<void> {
-
     try {
-
       const pdfjs = await import('pdfjs-dist');
 
       if (this.destroyed) return;
@@ -71,143 +60,145 @@ readonly autoFit = signal(true);
 
       this.totalPages.set(this.pdf.numPages);
 
-      await this.renderPage();
+      await this.renderPages();
 
     } catch {
-
       if (!this.destroyed) {
         this.error.set(true);
       }
-
     } finally {
-
       if (!this.destroyed) {
         this.loading.set(false);
       }
-
     }
   }
 
-  async renderPage(): Promise<void> {
+  async renderPages(): Promise<void> {
 
-    if (
-      !this.pdf ||
-      this.rendering() ||
-      this.destroyed
-    ) return;
+    if (!this.pdf || this.rendering() || this.destroyed) return;
 
     this.rendering.set(true);
+    this.error.set(false);
 
     try {
+      const container = this.pdfContent().nativeElement;
+      const scrollTop = container.scrollTop;
 
-      const page = await this.pdf.getPage(
-        this.currentPage()
-      );
+      if (this.autoFit()) {
+        let maxWidth = 0;
 
-      if (this.destroyed) return;
-if (this.autoFit()) {
-  const container = this.pdfContent().nativeElement;
-  const original = page.getViewport({ scale: 1 });
-  const style = getComputedStyle(container);
+        for (let i = 1; i <= this.pdf.numPages; i++) {
+          const page = await this.pdf.getPage(i);
 
-  const width = container.clientWidth
-    - parseFloat(style.paddingLeft)
-    - parseFloat(style.paddingRight);
+          if (this.destroyed) return;
 
-  const height = container.clientHeight
-    - parseFloat(style.paddingTop)
-    - parseFloat(style.paddingBottom);
+          const viewport = page.getViewport({ scale: 1 });
+          maxWidth = Math.max(maxWidth, viewport.width);
+        }
 
-  const scale = Math.min(
-    width / original.width,
-    height / original.height,
-    2
-  );
+        const style = getComputedStyle(container);
 
-  this.zoom.set(Math.max(0.01, scale));
-}
-      const viewport = page.getViewport({
-        scale: this.zoom()
-      });
+        const availableWidth =
+          container.clientWidth
+          - parseFloat(style.paddingLeft)
+          - parseFloat(style.paddingRight)
+          - 4;
 
-      const canvas = this.canvas().nativeElement;
+        this.zoom.set(
+          Math.max(0.01, Math.min(2, availableWidth / maxWidth))
+        );
+      }
 
-      canvas.width = Math.ceil(viewport.width);
-      canvas.height = Math.ceil(viewport.height);
+      container.replaceChildren();
 
-      this.renderTask = page.render({
-        canvas,
-        viewport
-      });
+      for (let i = 1; i <= this.pdf.numPages; i++) {
 
-      await this.renderTask.promise;
+        const page = await this.pdf.getPage(i);
+
+        if (this.destroyed) return;
+
+        const viewport = page.getViewport({
+          scale: this.zoom()
+        });
+
+        const canvas = container.ownerDocument.createElement('canvas');
+
+        const pixelScale = Math.min(
+          window.devicePixelRatio || 1,
+          2,
+          8192 / viewport.width,
+          8192 / viewport.height,
+          Math.sqrt(8000000 / (viewport.width * viewport.height))
+        );
+
+        canvas.width = Math.ceil(viewport.width * pixelScale);
+        canvas.height = Math.ceil(viewport.height * pixelScale);
+
+        canvas.style.width = `${viewport.width}px`;
+        canvas.style.height = `${viewport.height}px`;
+        canvas.style.display = 'block';
+        canvas.style.margin = '0 auto 20px';
+        canvas.style.background = '#ffffff';
+        canvas.style.boxShadow = '0 8px 30px #0005';
+
+        canvas.setAttribute('aria-label', `Page ${i}`);
+
+        container.appendChild(canvas);
+
+        this.renderTask = page.render({
+          canvas,
+          viewport,
+          transform: [
+            pixelScale, 0,
+            0, pixelScale,
+            0, 0
+          ]
+        });
+
+        await this.renderTask.promise;
+        this.renderTask = null;
+      }
+
+      container.scrollTop = scrollTop;
 
     } catch {
-
       if (!this.destroyed) {
         this.error.set(true);
       }
-
     } finally {
-
       this.renderTask = null;
 
       if (!this.destroyed) {
         this.rendering.set(false);
       }
-
     }
   }
 
-  previousPage(): void {
+  zoomIn(): void {
+    if (this.zoom() >= 2 || this.rendering()) return;
 
-    if (
-      this.currentPage() <= 1 ||
-      this.rendering()
-    ) return;
+    this.autoFit.set(false);
+    this.zoom.update(value => Math.min(2, value * 1.2));
 
-    this.currentPage.update(page => page - 1);
-
-    void this.renderPage();
+    void this.renderPages();
   }
 
-  nextPage(): void {
+  zoomOut(): void {
+    if (this.zoom() <= 0.01 || this.rendering()) return;
 
-    if (
-      this.currentPage() >= this.totalPages() ||
-      this.rendering()
-    ) return;
+    this.autoFit.set(false);
+    this.zoom.update(value => Math.max(0.01, value / 1.2));
 
-    this.currentPage.update(page => page + 1);
-
-    void this.renderPage();
+    void this.renderPages();
   }
 
-zoomIn(): void {
-  if (this.zoom() >= 2 || this.rendering()) return;
+  fitPage(): void {
+    if (this.rendering()) return;
 
-  this.autoFit.set(false);
-  this.zoom.update(value => Math.min(2, value * 1.2));
+    this.autoFit.set(true);
 
-  void this.renderPage();
-}
-
-zoomOut(): void {
-  if (this.zoom() <= 0.1 || this.rendering()) return;
-
-  this.autoFit.set(false);
-  this.zoom.update(value => Math.max(0.1, value / 1.2));
-
-  void this.renderPage();
-}
-
-fitPage(): void {
-  if (this.rendering()) return;
-
-  this.autoFit.set(true);
-
-  void this.renderPage();
-}
+    void this.renderPages();
+  }
 
   close(): void {
     this.closed.emit();
@@ -219,12 +210,10 @@ fitPage(): void {
   }
 
   ngOnDestroy(): void {
-
     this.destroyed = true;
 
     this.renderTask?.cancel();
 
     void this.loadingTask?.destroy().catch(() => {});
-
   }
 }

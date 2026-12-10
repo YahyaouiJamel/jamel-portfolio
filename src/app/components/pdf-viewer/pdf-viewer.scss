@@ -155,3 +155,32 @@ min-height: 0;
     text-align: center;
   }
 }
+.pdf-modal {
+  box-sizing: border-box;
+  max-height: 100%;
+}
+
+.pdf-header,
+.pdf-toolbar {
+  flex-shrink: 0;
+}
+
+.pdf-content {
+  min-width: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+.toolbar-group {
+  gap: 10px;
+}
+
+.toolbar-group button {
+  min-width: 42px;
+  height: 42px;
+}
+
+.fit-button {
+  font-size: 13px;
+  padding: 8px 14px;
+}
