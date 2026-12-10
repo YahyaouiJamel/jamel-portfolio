@@ -321,7 +321,7 @@ async function recoverLink(redisClient, accessHash) {
         throw new Error('Intégrité du jeton invalide.');
     }
 
-    return `/access#${token}`;
+   return `/r#${token}`;
 
 }
 module.exports = {

@@ -131,7 +131,7 @@ test('Acces : recuperation du lien original', async () => {
         hashToken(access.token)
     );
 
-    assert.equal(link, `/access#${access.token}`);
+    assert.equal(link, `/r#${access.token}`);
 });
 
 test('Acces : jeton inconnu refuse', async () => {

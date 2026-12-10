@@ -400,7 +400,7 @@ cookie: {
 app.use('/api/recruiter/auth', recruiterAuthRoutes);
 // Page publique d'invitation recruteur
 
-app.get('/access', (req, res) => {
+app.get(['/access', '/r'], (req, res) => {
 
     res.setHeader('Cache-Control', 'no-store');
 

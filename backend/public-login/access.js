@@ -6,11 +6,11 @@ async function connectRecruiter() {
     const token = window.location.hash.slice(1);
 
     // Suppression immédiate du token dans l'adresse
-    window.history.replaceState(null, '', '/access');
+    window.history.replaceState(null, '', '/r');
 
     try {
 
-        if (!/^[A-Za-z0-9_-]{43}$/.test(token)) {
+        if (!/^(?:[A-Za-z0-9_-]{22}|[A-Za-z0-9_-]{43})$/.test(token)) {
             throw new Error('Lien d’invitation invalide.');
         }
 

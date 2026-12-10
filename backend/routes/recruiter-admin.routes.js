@@ -58,7 +58,7 @@ function createRecruiterAdminRoutes(redisClient) {
 
                 expiresAt: null,
 
-                link: `/access#${access.token}`
+                link: `/r#${access.token}`
 
             });
 
