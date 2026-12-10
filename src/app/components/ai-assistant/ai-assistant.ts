@@ -93,43 +93,64 @@ selectQuestion(question: string): void {
     this.isOpen.update(value => !value);
   }
 
-  sendMessage(): void {
-    const question = this.question.trim();
+ sendMessage(): void {
+  const question = this.question.trim();
 
-    if (question.length < 3 || question.length > 500 || this.loading()) {
-      return;
-    }
-
-    this.error.set('');
-    this.question = '';
-
-    this.messages.update(messages => [
-      ...messages,
-      { role: 'user', content: question }
-    ]);
-
-    this.loading.set(true);
-
-    this.assistantService.ask(question)
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.loading.set(false))
-      )
-      .subscribe({
-        next: response => {
-          this.messages.update(messages => [
-            ...messages,
-            { role: 'assistant', content: response.answer }
-          ]);
-        },
-
-        error: err => {
-          this.error.set(
-            err.status === 429
-              ? 'Limite atteinte ou assistant occupé. Réessayez plus tard.'
-              : 'Assistant temporairement indisponible.'
-          );
-        }
-      });
+  if (
+    question.length < 3 ||
+    question.length > 500 ||
+    this.loading()
+  ) {
+    return;
   }
+
+  this.error.set('');
+  this.question = '';
+
+  this.messages.update(messages => [
+    ...messages,
+    { role: 'user', content: question }
+  ]);
+
+  this.loading.set(true);
+
+  let answer = '';
+  const messageIndex = this.messages().length;
+
+  this.assistantService.askStream(question)
+    .pipe(
+      takeUntilDestroyed(this.destroyRef),
+      finalize(() => this.loading.set(false))
+    )
+    .subscribe({
+      next: chunk => {
+        answer += chunk;
+
+        this.messages.update(messages => {
+          const updated = [...messages];
+
+          updated[messageIndex] = {
+            role: 'assistant',
+            content: answer
+          };
+
+          return updated;
+        });
+      },
+
+      error: err => {
+        this.messages.update(messages =>
+          messages.filter((_, index) => index !== messageIndex)
+        );
+
+        this.error.set(
+          err?.status === 429
+            ? 'Assistant occupé. Réessayez plus tard.'
+            : err?.status === 401
+              ? 'Session expirée ou accès révoqué.'
+              : 'Assistant temporairement indisponible.'
+        );
+      }
+    });
+}
 }

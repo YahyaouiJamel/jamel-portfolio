@@ -13,7 +13,7 @@ async function request(question, options = {}) {
   const app = express();
 
   app.use(express.json({ limit: '10kb' }));
-
+let sessionChecks = 0;
 app.use((req, res, next) => {
   if (options.authenticated !== false) {
     req.session = {
@@ -28,7 +28,19 @@ app.use((req, res, next) => {
   req.sessionID = 'test-session';
 
   req.sessionStore = {
+
     get(id, callback) {
+      if (options.redisBlocked) {
+  return;
+}
+      sessionChecks++;
+
+if (
+  options.revokeDuringStream &&
+  sessionChecks >= 3
+) {
+  return callback(null, null);
+}
       if (options.redisUnavailable) {
         return callback(new Error('Redis unavailable'));
       }
@@ -65,7 +77,7 @@ app.use((req, res, next) => {
 
   try {
     const response = await fetch(
-      `http://127.0.0.1:${server.address().port}/api/assistant/chat`,
+     `http://127.0.0.1:${server.address().port}/api/assistant/chat${options.streaming ? '/stream' : ''}`,
       {
         method: 'POST',
         headers: {
@@ -248,7 +260,7 @@ async function securityScenario(options = {}) {
 
   const send = async () => {
     const response = await fetch(
-      `http://127.0.0.1:${server.address().port}/api/assistant/chat`,
+     `http://127.0.0.1:${server.address().port}/api/assistant/chat`,
       {
         method: 'POST',
         headers: {
@@ -341,4 +353,226 @@ test('Sécurité IA : requêtes simultanées', async () => {
 
   assert.equal(result.first, 200);
   assert.equal(result.second, 429);
+});
+test('API rapide : réponse autorisée', async () => {
+  const result = await request('Bonjour');
+
+  assert.equal(result.status, 200);
+  assert.equal(result.cache, 'no-store');
+
+  assert.ok(
+    JSON.parse(result.body).answer.includes(
+      "l'assistant IA de Jamel Yahyaoui"
+    )
+  );
+});
+
+test('API rapide : accès anonyme refusé', async () => {
+  const result = await request('Bonjour', {
+    authenticated: false
+  });
+
+  assert.equal(result.status, 401);
+});
+
+test('API rapide : session révoquée', async () => {
+  const result = await request('Bonjour', {
+    revoked: true
+  });
+
+  assert.equal(result.status, 401);
+});
+
+test('API rapide : Redis indisponible', async () => {
+  const result = await request('Bonjour', {
+    redisUnavailable: true
+  });
+
+  assert.equal(result.status, 503);
+});
+
+test('API rapide : limitation des requêtes', async () => {
+  const result = await request('Bonjour', {
+    rateLimited: true
+  });
+
+  assert.equal(result.status, 429);
+});
+test('Streaming : réponse autorisée', async () => {
+  const result = await request('Bonjour', {
+    streaming: true
+  });
+
+  assert.equal(result.status, 200);
+  assert.equal(result.cache, 'no-store');
+  assert.ok(result.body.includes('"type":"chunk"'));
+  assert.ok(result.body.includes('"type":"done"'));
+});
+
+test('Streaming : accès anonyme refusé', async () => {
+  const result = await request('Bonjour', {
+    streaming: true,
+    authenticated: false
+  });
+
+  assert.equal(result.status, 401);
+});
+
+test('Streaming : session expirée refusée', async () => {
+  const result = await request('Bonjour', {
+    streaming: true,
+    expired: true
+  });
+
+  assert.equal(result.status, 401);
+});
+
+test('Streaming : session révoquée', async () => {
+  const result = await request('Bonjour', {
+    streaming: true,
+    revoked: true
+  });
+
+  assert.equal(result.status, 401);
+});
+
+test('Streaming : Redis indisponible', async () => {
+  const result = await request('Bonjour', {
+    streaming: true,
+    redisUnavailable: true
+  });
+
+  assert.equal(result.status, 503);
+});
+
+test('Streaming : limitation des requêtes', async () => {
+  const result = await request('Bonjour', {
+    streaming: true,
+    rateLimited: true
+  });
+
+  assert.equal(result.status, 429);
+});
+test('Streaming : génération progressive simulée', async () => {
+  const result = await request('WordPress', {
+    streaming: true
+  });
+
+  assert.equal(result.status, 200);
+
+  const events = result.body
+    .split('\n\n')
+    .filter(line => line.startsWith('data: '))
+    .map(line => JSON.parse(line.slice(6)));
+
+  assert.deepEqual(events, [
+    { type: 'chunk', content: 'Ceci est ' },
+    { type: 'chunk', content: 'une réponse ' },
+    { type: 'chunk', content: 'progressive de test.' },
+    { type: 'done' }
+  ]);
+});
+test('Streaming : révocation pendant la transmission', async () => {
+  const result = await request('WordPress', {
+    streaming: true,
+    revokeDuringStream: true
+  });
+
+  assert.equal(result.status, 200);
+  assert.ok(result.body.includes('Ceci est '));
+  assert.ok(!result.body.includes('une réponse '));
+  assert.ok(!result.body.includes('"type":"done"'));
+});
+test('API IA : Redis bloqué - délai maximal', async () => {
+  const result = await request('WordPress', {
+    redisBlocked: true
+  });
+
+  assert.equal(result.status, 503);
+});
+
+test('Streaming : Redis bloqué - délai maximal', async () => {
+  const result = await request('WordPress', {
+    streaming: true,
+    redisBlocked: true
+  });
+
+  assert.equal(result.status, 503);
+});
+test('Sécurité IA : reprise après blocage Redis', async () => {
+  const app = express();
+  let blocked = true;
+
+  app.use(express.json());
+
+  app.use((req, res, next) => {
+    req.sessionID = 'recovery-test';
+
+    req.session = {
+      authenticated: true,
+      role: 'admin',
+      loginAt: Date.now()
+    };
+
+    req.sessionStore = {
+      get(id, callback) {
+        if (blocked) return;
+
+        callback(null, req.session);
+      }
+    };
+
+    next();
+  });
+
+  app.use(
+    '/api/assistant',
+    createAssistantRoutes(
+      (req, res, next) => next(),
+      null
+    )
+  );
+
+  const server = await new Promise(resolve => {
+    const instance = app.listen(0, '127.0.0.1', () => {
+      resolve(instance);
+    });
+  });
+
+  async function send() {
+    const response = await fetch(
+      `http://127.0.0.1:${server.address().port}/api/assistant/chat/stream`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          question: 'WordPress'
+        }),
+        signal: AbortSignal.timeout(10000)
+      }
+    );
+
+    return {
+      status: response.status,
+      body: await response.text()
+    };
+  }
+
+  try {
+    const first = await send();
+
+    assert.equal(first.status, 503);
+
+    blocked = false;
+
+    const second = await send();
+
+    assert.equal(second.status, 200);
+    assert.ok(second.body.includes('"type":"done"'));
+
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+  }
 });
