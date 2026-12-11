@@ -9,7 +9,7 @@ const questions = [
   ['Profil', 'Présentez le profil professionnel de Jamel.', 'Jamel Yahyaoui'],
   ['Expériences', 'Quelles sont ses expériences professionnelles ?', 'RZprod'],
   ['Compétences', 'Quelles sont ses compétences techniques ?', 'AngularJS'],
-  ['Formations', 'Quels sont ses diplômes et formations ?', 'Mastère'],
+  ['Formations', 'Quels sont ses diplômes et formations ?', 'Master'],
   ['Certifications', 'Quelles certifications possède-t-il ?', 'Microsoft'],
   ['Projets', 'Quels projets a-t-il réalisés ?', 'Portfolio'],
   ['Langues', 'Quelles langues parle-t-il ?', 'Arabe'],

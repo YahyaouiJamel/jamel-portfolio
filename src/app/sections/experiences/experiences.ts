@@ -67,7 +67,7 @@ export class Experiences {
   stages = [
     {
       id: 1,
-      poste: 'Stage de fin d’études — Mastère professionnel',
+      poste: 'Stage de fin d’études — Master professionnel',
       entreprise: 'ISLAIB',
       localisation: 'Béja, Tunisie',
       periode: 'Janvier – Juin 2019',

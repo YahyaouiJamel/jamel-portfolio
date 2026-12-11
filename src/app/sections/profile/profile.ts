@@ -12,7 +12,7 @@ export class Profile {
   titre = 'À propos de moi';
 
   description = [
-    'Titulaire d’un mastère professionnel en informatique, spécialité Ingénierie du Web, je possède un parcours associant développement web, gestion informatique et enseignement.',
+    'Titulaire d’un master professionnel en informatique, spécialité Ingénierie du Web, je possède un parcours associant développement web, gestion informatique et enseignement.',
 
     'Mes expériences professionnelles m’ont permis de travailler dans la création de sites web avec WordPress, la gestion des infrastructures informatiques, le support technique et le développement d’applications.',
 

@@ -36,7 +36,7 @@ export class Home {
 
   profession = 'Développeur Web & Informaticien';
 
-  diplome = 'Mastère professionnel en informatique';
+  diplome = 'Master professionnel en informatique';
 
   specialite = 'Ingénierie du Web';
 

@@ -69,7 +69,7 @@ export class Projets {
       periode: '2019',
       categorie: 'Académique',
       icon: '🎓',
-      description: 'Développement d’une application web de gestion des projets de fin d’études dans le cadre du mastère professionnel en Ingénierie du Web.',
+      description: 'Développement d’une application web de gestion des projets de fin d’études dans le cadre du master professionnel en Ingénierie du Web.',
       technologies: ['AngularJS', 'Spring Boot'],
       statut: 'Réalisé',
       github: '',

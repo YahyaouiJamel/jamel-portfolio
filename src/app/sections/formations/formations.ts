@@ -13,7 +13,7 @@ export class Formations {
     {
       id: 1,
       niveau: 'Bac +5',
-      titre: 'Mastère professionnel en informatique',
+      titre: 'Master professionnel en informatique',
       specialite: 'Ingénierie du Web',
       etablissement: 'ISLAIB – Université de Jendouba',
       localisation: 'Béja, Tunisie',
