@@ -24,7 +24,7 @@ export class Langues {
       nomOriginal: 'Français',
       drapeau: '🇫🇷',
       niveau: 'Intermédiaire',
-      description: 'Connaissances de base en français.',
+      description: 'Niveau intermédiaire en français, en cours de perfectionnement.',
       statut: 'learning'
     },
     {
