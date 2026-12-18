@@ -39,6 +39,7 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
   private loadingTask: pdfjsLib.PDFDocumentLoadingTask | null = null;
   private renderTask: pdfjsLib.RenderTask | null = null;
   private destroyed = false;
+  private pendingFit = false;
 
   async ngAfterViewInit(): Promise<void> {
     try {
@@ -78,6 +79,7 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
     if (!this.pdf || this.rendering() || this.destroyed) return;
 
     this.rendering.set(true);
+    this.pendingFit = false;
     this.error.set(false);
 
     try {
@@ -137,7 +139,7 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
         canvas.style.width = `${viewport.width}px`;
         canvas.style.height = `${viewport.height}px`;
         canvas.style.display = 'block';
-        canvas.style.margin = '0 auto 20px';
+        canvas.style.margin = i === this.pdf.numPages ? '0 auto' : '0 auto 12px';
         canvas.style.background = '#ffffff';
         canvas.style.boxShadow = '0 8px 30px #0005';
 
@@ -170,7 +172,22 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
 
       if (!this.destroyed) {
         this.rendering.set(false);
+
+        if (this.pendingFit && this.autoFit() && !this.error()) {
+          void this.renderPages();
+        }
       }
+    }
+  }
+
+  @HostListener('window:resize')
+  onResize(): void {
+    if (!this.autoFit() || !this.pdf || this.destroyed) return;
+
+    if (this.rendering()) {
+      this.pendingFit = true;
+    } else {
+      void this.renderPages();
     }
   }
 
