@@ -212,14 +212,46 @@
 }
 
 @media (max-width: 768px) {
+    .nav-container {
+        min-height: 64px;
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 24px;
+        flex-shrink: 0;
+    }
+
+    .logo small {
+        margin-left: 6px;
+        letter-spacing: 1px;
+    }
+
+    .menu-toggle {
+        flex-shrink: 0;
+        min-width: 44px;
+        min-height: 44px;
+    }
 
     .logout-container {
-        width: 100%;
-        margin-top: 15px;
+        width: auto;
+        margin-top: 0;
+        min-width: 0;
     }
 
     .logout-button {
-        width: 100%;
+        min-height: 44px;
+        padding: 8px;
     }
 
+    .dropdown {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 360px) {
+    .logo small {
+        display: none;
+    }
 }
