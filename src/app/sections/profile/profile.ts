@@ -14,7 +14,7 @@ export class Profile {
   description = [
     'Titulaire d’un master professionnel en informatique, spécialité Ingénierie du Web, je possède un parcours associant développement web, gestion informatique et enseignement.',
 
-    'Mes expériences professionnelles m’ont permis de travailler dans la création de sites web avec WordPress, la gestion des infrastructures informatiques, le support technique et le développement d’applications.',
+    'Mon parcours professionnel et mes projets m’ont permis de développer des compétences dans la création de sites et d’applications web avec Angular, TypeScript, Node.js, Express.js et WordPress, ainsi que dans la gestion des infrastructures informatiques, la maintenance et le support technique.',
 
     'Installé en Haute-Savoie, je souhaite mettre mes compétences au service d’une entreprise et continuer à développer mon expertise dans les technologies web modernes.'
   ];
